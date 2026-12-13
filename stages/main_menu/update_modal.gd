@@ -2,6 +2,12 @@ extends "res://engine/scenes/main_menu/scripts/restart_popup.gd"
 
 @export var delay_controls: bool = false
 
+func _ready() -> void:
+	super()
+	# The base popup no longer shows itself; the node is saved as hidden (alpha 0 until toggled).
+	show.call_deferred()
+
+
 func toggle(no_resume: bool = false, no_sound_effect: bool = false) -> void:
 	#if !v_box_container.focused && opened: return
 
