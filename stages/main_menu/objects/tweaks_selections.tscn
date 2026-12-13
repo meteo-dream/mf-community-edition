@@ -1226,6 +1226,7 @@ title = "Auto Splitter Settings"
 initial_position = 1
 size = Vector2i(500, 400)
 visible = false
+transient = true
 
 [node name="Control" type="PanelContainer" parent="Presets/TweakLiveSplitSel/Window" unique_id=1386272492]
 anchors_preset = 15

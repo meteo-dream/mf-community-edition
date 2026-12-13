@@ -41,6 +41,7 @@ title = "Reset Data..."
 initial_position = 2
 size = Vector2i(320, 290)
 visible = false
+transient = true
 min_size = Vector2i(300, 290)
 
 [node name="Control" type="PanelContainer" parent="Window" unique_id=61185369]
@@ -112,7 +113,7 @@ auto_translate_mode = 1
 disable_3d = true
 initial_position = 2
 size = Vector2i(300, 120)
-wrap_controls = false
+wrap_controls = true
 ok_button_text = "Yes"
 dialog_text = "Really %s?"
 cancel_button_text = "No"
