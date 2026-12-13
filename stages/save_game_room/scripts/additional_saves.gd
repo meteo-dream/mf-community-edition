@@ -60,7 +60,7 @@ func switch_page() -> void:
 		pipes[i].label.update_label()
 		pipes[i]._update_save()
 	
-	if tw: tw.stop()
+	if tw: tw.kill()
 	tw = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT).set_parallel()
 	tw.tween_property(pipe_save, ^"position:y", pipe_init_y, 0.5)
 	tw.tween_property(pipe_save2, ^"position:y", pipe_init_y, 0.5).set_delay(0.1)

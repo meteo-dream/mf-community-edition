@@ -20,7 +20,7 @@ func _bumped() -> void:
 	switch_page(old_page)
 
 func switch_page(old_page: int) -> void:
-	if tw: tw.stop()
+	if tw: tw.kill()
 	tw = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT).set_parallel()
 	for i in len(pipes):
 		pipes[i].position.y = pipe_init_y + 184

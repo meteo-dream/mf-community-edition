@@ -9,12 +9,13 @@ func _ready() -> void:
 	while !Thunder._current_player:
 		await get_tree().physics_frame
 	
-	var tw = time_text.create_tween().set_loops()
+	var tw: Tween = time_text.create_tween().set_loops()
 	tw.tween_property(time_text, "scale", Vector2.ONE / 2.0, 0.16)
 	tw.tween_property(time_text, "scale", Vector2.ONE, 0.16)
 	var player = Thunder._current_player
 	player.died.connect(func():
-		tw.stop()
+		if tw:
+			tw.kill()
 		time_text.scale = Vector2.ONE
 	)
 

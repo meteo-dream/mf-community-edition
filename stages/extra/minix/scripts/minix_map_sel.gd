@@ -69,7 +69,7 @@ func _toggle_preview(interrupt: bool = false) -> void:
 	selector.smooth_transition = !is_preview
 	selector_2.smooth_transition = !is_preview
 	enter_to_preview.text = "arrow keys to switch maps" if is_preview else old_enter_to_preview
-	if tw && tw.is_valid(): tw.stop()
+	if tw && tw.is_valid(): tw.kill()
 	tw = create_tween().set_parallel().set_speed_scale(2.0 if interrupt else 1.0)
 	tw.tween_property(minix_controls, "position:y",
 		284 + 200 if is_preview else 284, 0.5).set_trans(Tween.TRANS_SINE)

@@ -56,7 +56,7 @@ func status_update() -> void:
 		animation.play()
 		disappear_timer.stop()
 		if tw && tw.is_valid():
-			tw.stop()
+			tw.kill()
 			tw = null
 			sprite_node.modulate.a = 1.0
 		
