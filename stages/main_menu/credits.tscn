@@ -55,8 +55,9 @@ centered = false
 physics_interpolation_mode = 1
 script = ExtResource("7_8lyfr")
 speed = 40.0
-repeat_size = 2726.0
+repeat_size = 2880.0
 
 [node name="Credits" type="Sprite2D" parent="Node2D" unique_id=589706119]
-position = Vector2(320, 1598)
+position = Vector2(35, 480)
 texture = ExtResource("5_r502t")
+centered = false

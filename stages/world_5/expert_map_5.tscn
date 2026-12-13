@@ -4,7 +4,6 @@
 [ext_resource type="AudioStream" uid="uid://4ivmyc27kpno" path="res://music/extra/expert_mode/cd_orbit.mod" id="2_6d2jm"]
 [ext_resource type="Texture2D" uid="uid://ci0x21iw8rnms" path="res://gfx/map/expert_mode_maps/map5.png" id="2_e1te0"]
 [ext_resource type="Script" uid="uid://diwj4k540d7j" path="res://objects/music_loader_custom/music_loader_custom.gd" id="2_msp17"]
-[ext_resource type="Script" uid="uid://ceqwspsm5v7h" path="res://stages/extra/expert_mode/scripts/label.gd" id="3_2x5nd"]
 [ext_resource type="Texture2D" uid="uid://ba2l3s3q7xnv3" path="res://gfx/fancy_graphics/world_texts/world_atlas_numbers.png" id="3_h7a58"]
 [ext_resource type="Texture2D" uid="uid://usm6n80msr7n" path="res://engine/scenes/map/textures/bg.png" id="4_uecfv"]
 [ext_resource type="Texture2D" uid="uid://bgf0bq0f0xttg" path="res://gfx/map/expert_mode_maps/map5exspikyceiling.png" id="5_c6deq"]
@@ -225,18 +224,6 @@ position = Vector2(352, 128)
 
 [node name="MapCloud3" parent="Node2D" unique_id=284147918 instance=ExtResource("28_vmp85")]
 position = Vector2(592, 48)
-
-[node name="Label" type="Label" parent="." unique_id=1784770810]
-visible = false
-offset_left = 176.0
-offset_top = 512.0
-offset_right = 379.0
-offset_bottom = 535.0
-theme_override_colors/font_color = Color(1, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 8
-text = "next level by REFLEXGURU"
-script = ExtResource("3_2x5nd")
 
 [node name="Map5Exspikyceiling" type="Sprite2D" parent="." unique_id=2102619111]
 position = Vector2(1476, 136)

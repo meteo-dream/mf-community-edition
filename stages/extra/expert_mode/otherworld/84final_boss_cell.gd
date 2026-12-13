@@ -104,7 +104,7 @@ func _physics_process(delta: float) -> void:
 	
 	if !_moving: return
 	
-	# please kill me (c) reflex
+	# please kill me (c) zoyune
 	if mario.global_position.x > marker_mario_destroyer_pos.global_position.x + 156:
 		_player_speed = move_toward(_player_speed, -325, delta * 250)
 		mario.direction = -1
