@@ -4353,8 +4353,8 @@ scroll_active = false
 shortcut_keys_enabled = false
 horizontal_alignment = 1
 script = ExtResource("78_yjld5")
-keyboard_as_button = true
 uppercase = true
+keyboard_as_button = true
 metadata/_custom_type_script = "uid://b3j5nkqkpkikr"
 
 [node name="Unlock" type="RichTextLabel" parent="CanvasLayer/Reset/VBoxContainer" unique_id=811560856]
@@ -4374,8 +4374,8 @@ scroll_active = false
 shortcut_keys_enabled = false
 horizontal_alignment = 1
 script = ExtResource("78_yjld5")
-keyboard_as_button = true
 uppercase = true
+keyboard_as_button = true
 metadata/_custom_type_script = "uid://b3j5nkqkpkikr"
 
 [node name="Unlock2" type="RichTextLabel" parent="CanvasLayer/Reset/VBoxContainer" unique_id=1133359553]
@@ -4395,8 +4395,8 @@ scroll_active = false
 shortcut_keys_enabled = false
 horizontal_alignment = 1
 script = ExtResource("79_ntcy7")
-keyboard_as_button = true
 uppercase = true
+keyboard_as_button = true
 metadata/_custom_type_script = "uid://b3j5nkqkpkikr"
 
 [node name="Secrets" type="Label" parent="CanvasLayer/Reset/VBoxContainer" unique_id=1996004996]
@@ -4466,8 +4466,8 @@ scroll_active = false
 shortcut_keys_enabled = false
 horizontal_alignment = 1
 script = ExtResource("78_yjld5")
-keyboard_as_button = true
 uppercase = true
+keyboard_as_button = true
 metadata/_custom_type_script = "uid://b3j5nkqkpkikr"
 
 [node name="Unlock2" type="RichTextLabel" parent="CanvasLayer/Reset2/VBoxContainer" unique_id=1314156320]
@@ -4487,8 +4487,8 @@ scroll_active = false
 shortcut_keys_enabled = false
 horizontal_alignment = 1
 script = ExtResource("79_ntcy7")
-keyboard_as_button = true
 uppercase = true
+keyboard_as_button = true
 metadata/_custom_type_script = "uid://b3j5nkqkpkikr"
 
 [node name="Secrets" type="Label" parent="CanvasLayer/Reset2/VBoxContainer" unique_id=1863107069]
@@ -5968,8 +5968,8 @@ scroll_active = false
 shortcut_keys_enabled = false
 horizontal_alignment = 1
 script = ExtResource("88_ctl7w")
-keyboard_as_button = true
 uppercase = true
+keyboard_as_button = true
 metadata/_custom_type_script = "uid://b3j5nkqkpkikr"
 
 [node name="Label" type="Label" parent="Scenery" unique_id=1156180588]

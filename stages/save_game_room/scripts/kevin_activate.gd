@@ -53,7 +53,6 @@ func _physics_process(_delta: float) -> void:
 		# Reset Kevin mode
 		if Input.is_key_pressed(KEY_BACKSPACE):
 			kevin_reset()
-			deactivated.emit()
 
 func _is_modifier_key(keycode: Key) -> bool:
 	return keycode == KEY_SHIFT || keycode == KEY_CTRL || keycode == KEY_ALT || keycode == KEY_META
@@ -144,6 +143,7 @@ func kevin_reset(no_music: bool = false) -> void:
 	text = ""
 	kevin_label_fake.visible = false
 	progress = 0
+	deactivated.emit()
 
 func kevin_activate() -> void:
 	Audio.play_1d_sound(KEVIN_ACTIVATED, true, { ignore_pause = true })
