@@ -50,7 +50,7 @@ _data = {
 
 [node name="BulletLauncher" unique_id=2044154878 instance=ExtResource("1_pes5a")]
 bullet_bill = SubResource("Resource_bpce6")
-bullet_life_time_sec = 20.0
+bullet_life_time_sec = 10.0
 
 [node name="Launcher" parent="." index="1" unique_id=1600364721]
 texture = ExtResource("2_8bqjn")
