@@ -186,11 +186,9 @@ position = Vector2(3152, 304)
 
 [node name="IceBlockStatic74" parent="IceStatic" unique_id=1332237215 instance=ExtResource("7_5sbcv")]
 position = Vector2(3152, 272)
-collision_layer = 48
 
 [node name="IceBlockStatic75" parent="IceStatic" unique_id=1240582425 instance=ExtResource("7_5sbcv")]
 position = Vector2(3152, 240)
-collision_layer = 48
 
 [node name="IceBlockStatic23" parent="IceStatic" unique_id=1316832457 instance=ExtResource("7_5sbcv")]
 position = Vector2(3248, 304)

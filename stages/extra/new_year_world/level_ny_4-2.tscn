@@ -52,6 +52,7 @@
 [ext_resource type="Texture2D" uid="uid://bqng8txsolvph" path="res://gfx/humanlab_house/sign_giant_2.png" id="60_msnqp"]
 [ext_resource type="PackedScene" uid="uid://dfm7d4qtja67b" path="res://engine/objects/core/finish_line/finish_line.tscn" id="61_85h6y"]
 [ext_resource type="PackedScene" uid="uid://dykltaes4818t" path="res://objects/christmas_clones/grinch_jaws/grinch_jaws_clone.tscn" id="61_o8nch"]
+[ext_resource type="Texture2D" uid="uid://q8l5ujr14min" path="res://gfx/sign/sign_leg.png" id="63_r22af"]
 [ext_resource type="Texture2D" uid="uid://c5lb7k53xnvs8" path="res://gfx/sign/sign_saveroom.png" id="64_hfhwl"]
 [ext_resource type="Texture2D" uid="uid://dii887xxrfhqi" path="res://gfx/fancy_graphics/cloud_light_effect.png" id="64_vjldv"]
 [ext_resource type="PackedScene" uid="uid://ewc6ha84pdi5" path="res://objects/christmas_clones/clone_7/clone_7.tscn" id="65_w6meo"]
@@ -2609,7 +2610,7 @@ theme_override_constants/line_spacing = 0
 theme_override_constants/outline_size = 5
 theme_override_fonts/font = ExtResource("58_t1tlv")
 theme_override_font_sizes/font_size = 10
-text = "reflex's
+text = "zoyune's
 shed"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -2627,7 +2628,7 @@ position = Vector2(2080, 96)
 texture = ExtResource("58_h5hex")
 
 [node name="SignGiant2" type="Sprite2D" parent="." unique_id=915128394]
-position = Vector2(6654, 76)
+position = Vector2(6654, 103)
 texture = ExtResource("60_msnqp")
 
 [node name="Label" type="Label" parent="SignGiant2" unique_id=1338557577]
@@ -2651,7 +2652,7 @@ with christmas clones!
 level 1: CORESHINOBI124
 LEVEL 2: YAOLINGGUI
 LEVEL 3: LOOPER231
-LEVEL 4: REFLEXGURU & JUE13
+LEVEL 4: ZOYUNE & JUE13
 MAP: BULLEX738"
 horizontal_alignment = 1
 vertical_alignment = 2
@@ -2690,6 +2691,14 @@ horizontal_alignment = 1
 vertical_alignment = 2
 uppercase = true
 metadata/_edit_use_anchors_ = true
+
+[node name="SignLeg" type="Sprite2D" parent="SignGiant2" unique_id=1754172816]
+position = Vector2(-69, -106)
+texture = ExtResource("63_r22af")
+
+[node name="SignLeg2" type="Sprite2D" parent="SignGiant2" unique_id=1937038378]
+position = Vector2(72, -106)
+texture = ExtResource("63_r22af")
 
 [node name="FinishLine" parent="." unique_id=647137116 instance=ExtResource("61_85h6y")]
 position = Vector2(6592, 352)
@@ -2783,15 +2792,12 @@ position = Vector2(5264, 352)
 
 [node name="IceBlockStatic" parent="." unique_id=17282150 instance=ExtResource("68_vjldv")]
 position = Vector2(4560, 400)
-collision_layer = 48
 
 [node name="IceBlockStatic2" parent="." unique_id=1098397267 instance=ExtResource("68_vjldv")]
 position = Vector2(4560, 432)
-collision_layer = 48
 
 [node name="IceBlockStatic3" parent="." unique_id=1443156549 instance=ExtResource("68_vjldv")]
 position = Vector2(4528, 432)
-collision_layer = 48
 
 [node name="IceBlockStatic12" parent="." unique_id=2071754886 instance=ExtResource("68_vjldv")]
 position = Vector2(3920, 432)
@@ -2840,35 +2846,27 @@ position = Vector2(4016, 48)
 
 [node name="IceBlockStatic4" parent="." unique_id=1663683548 instance=ExtResource("68_vjldv")]
 position = Vector2(4528, 400)
-collision_layer = 48
 
 [node name="IceBlockStatic5" parent="." unique_id=1720825943 instance=ExtResource("68_vjldv")]
 position = Vector2(4528, 368)
-collision_layer = 48
 
 [node name="IceBlockStatic6" parent="." unique_id=1724594698 instance=ExtResource("68_vjldv")]
 position = Vector2(4496, 432)
-collision_layer = 48
 
 [node name="IceBlockStatic7" parent="." unique_id=1658034840 instance=ExtResource("68_vjldv")]
 position = Vector2(4496, 400)
-collision_layer = 48
 
 [node name="IceBlockStatic8" parent="." unique_id=1059390359 instance=ExtResource("68_vjldv")]
 position = Vector2(4496, 368)
-collision_layer = 48
 
 [node name="IceBlockStatic9" parent="." unique_id=1551310892 instance=ExtResource("68_vjldv")]
 position = Vector2(4464, 400)
-collision_layer = 48
 
 [node name="IceBlockStatic10" parent="." unique_id=1284449840 instance=ExtResource("68_vjldv")]
 position = Vector2(4432, 432)
-collision_layer = 48
 
 [node name="IceBlockStatic11" parent="." unique_id=372427810 instance=ExtResource("68_vjldv")]
 position = Vector2(4464, 432)
-collision_layer = 48
 
 [node name="PipeIn" parent="." unique_id=1373903180 instance=ExtResource("69_r22af")]
 position = Vector2(4560, 416)
