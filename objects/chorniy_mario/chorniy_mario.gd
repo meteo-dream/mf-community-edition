@@ -82,6 +82,7 @@ func _ready() -> void:
 	mario_pos = mario.global_position
 	_prev_follow_pos = mario_pos
 	reset_physics_interpolation()
+	_match_mario_draw_order.call_deferred()
 	if Scenes.current_scene && "expert_mode/otherworld/level_8.tscn" in Scenes.current_scene.scene_file_path:
 		mario.death_music_ignore_pause = true
 		var _22 = load("res://music/minix/custom/smp2_gameover.mp3")
@@ -97,6 +98,15 @@ func _ready() -> void:
 	mario.death_music_override = _death_sound
 	KevinGlobal.wait_time = _death_sound.get_length()
 	mario.death_music_ignore_pause = true
+
+
+# Kevin copies Mario's z_index, so at the same z_index he must also be drawn in the same order
+# as Mario (e.g. behind pipes while Mario warps), not as the last child of the level.
+func _match_mario_draw_order() -> void:
+	if !is_instance_valid(mario) || !is_inside_tree(): return
+	var parent := get_parent()
+	if parent && mario.get_parent() == parent:
+		parent.move_child(self, mini(mario.get_index() + 1, parent.get_child_count() - 1))
 
 
 func _physics_process(delta: float) -> void:
@@ -134,7 +144,7 @@ func _physics_process(delta: float) -> void:
 	var frame = mario.sprite.frame
 	var flip_h = mario.sprite.flip_h
 	var frames = mario.sprite.sprite_frames
-	var z_ind = mario.sprite_container.z_index
+	var z_ind = mario.sprite.z_index + mario.sprite_container.z_index
 	if mario.warp != 0 && mario.warp_dir == mario.WarpDir.UP:
 		warp_invinc_timer = 15
 	
@@ -193,7 +203,7 @@ func _map_process(_delta: float) -> void:
 			global_position = pos
 			if is_resetting:
 				reset_physics_interpolation()
-		sprite.z_index = player.player.z_index
+		sprite.z_index = player.z_index + player.player.z_index
 		if map_count < 2:
 			visible = false
 			map_count += 1
