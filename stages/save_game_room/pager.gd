@@ -1,5 +1,10 @@
 extends StaticBumpingBlock
 
+func _ready() -> void:
+	super()
+	_animated_sprite_2d.animation = &"empty" if !active else &"default"
+
+
 func _physics_process(delta):
 	super(delta)
 	if !Thunder._current_player: return

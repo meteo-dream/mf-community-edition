@@ -17,8 +17,9 @@ func suspended_game_logic() -> void:
 	var player: Player = Thunder._current_player
 	player.no_movement = true
 	player.hide()
+	# A crossfade transition pauses the tree: open the screen only after it ends.
+	await _wait_for_crossfade()
 	
-
 	profile = ProfileManager.profiles.suspended.data
 	scene = profile.scene
 	var label_text: String = profile.title_prefix.replacen("\\n", "
