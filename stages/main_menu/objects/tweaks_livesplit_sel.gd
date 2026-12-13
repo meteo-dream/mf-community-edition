@@ -25,6 +25,18 @@ const GAME_FOCUS_CLOSE_DELAY := 0.15
 func _ready() -> void:
 	update_checkboxes()
 	window.visibility_changed.connect(_on_window_visibility_changed)
+	window.window_input.connect(_on_window_input)
+
+
+## Escape is eaten by an open tooltip (it only closes the tooltip, which then shows up again while the
+## mouse stays over the control), so the window never reaches the Cancel button shortcut.
+## `window_input` is emitted before the GUI (and the tooltip) sees the event.
+func _on_window_input(event: InputEvent) -> void:
+	if !window.visible: return
+	if event.is_action_pressed(&"ui_cancel"):
+		window.set_input_as_handled()
+		_on_window_close_requested()
+
 
 func _handle_select(mouse_input: bool = false) -> void:
 	super(mouse_input)
