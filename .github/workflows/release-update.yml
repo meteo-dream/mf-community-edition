@@ -8,6 +8,7 @@ env:
   EXPORT_NAME: Mario Forever Community Edition
   PROJECT_PATH: .
   UPLOAD_FOLDER: MFCE-Builds/Release
+  SKIN_EDITOR_URL: https://github.com/meteo-dream/MFCE-skin-creator/releases/latest/download
 
 jobs:
   export-windows:
@@ -47,15 +48,24 @@ jobs:
         with:
           repository: meteo-dream/bundled-mfce-skins
           path: build/windows/temp_skins
+      - name: Download Skin Editor
+        run: |
+          # Only the executable and the pck are taken from the release (no dll and other files)
+          wget -q --tries=3 -O /tmp/skin_editor.zip "$SKIN_EDITOR_URL/mfce_skin_editor_windows_x86-64.zip"
+          unzip -j -o /tmp/skin_editor.zip "Skin Editor.exe" "Skin Editor.pck" -d "${{ env.EXPORT_DIR }}/windows"
+          rm -f /tmp/skin_editor.zip
       - name: Prepare For Upload
         run: |
           echo "MFCE Release Build: [$(echo "${{ github.sha }}" | cut -c 1-7)](https://github.com/${{ github.repository }}/commit/${{ github.sha }}) from $(date '+%d-%b-%Y %T')" > "${{ env.EXPORT_DIR }}/README.md"
+          README_SRC="$(readlink -f .github/assets/README.md)"
           cd ${{ env.EXPORT_DIR }}
           mv -v windows/temp_skins/* windows
           rm -rf windows/temp_skins
           rm -f windows/LICENSE
           rm -rf windows/.git
-          zip -r mfce_windows.zip windows
+          cp -v "$README_SRC" windows/README.md
+          # Game files must be in the root of the archive
+          (cd windows && zip -r ../mfce_windows.zip .)
       - name: Upload to Cloudreve
         uses: bxb100/action-upload@v0
         with:
@@ -104,14 +114,24 @@ jobs:
         with:
           repository: meteo-dream/bundled-mfce-skins
           path: build/linux/temp_skins
+      - name: Download Skin Editor
+        run: |
+          # Only the executable and the pck are taken from the release (no .so and other files)
+          wget -q --tries=3 -O /tmp/skin_editor.zip "$SKIN_EDITOR_URL/mfce_skin_editor_linux_x86-64.zip"
+          unzip -j -o /tmp/skin_editor.zip "Skin Editor.x86_64" "Skin Editor.pck" -d "${{ env.EXPORT_DIR }}/linux"
+          chmod +x "${{ env.EXPORT_DIR }}/linux/Skin Editor.x86_64"
+          rm -f /tmp/skin_editor.zip
       - name: Prepare For Upload
         run: |
+          README_SRC="$(readlink -f .github/assets/README.md)"
           cd ${{ env.EXPORT_DIR }}
           mv -v linux/temp_skins/* linux
           rm -rf linux/temp_skins
           rm -f linux/LICENSE
           rm -rf linux/.git
-          zip -r mfce_linux.zip linux
+          cp -v "$README_SRC" linux/README.md
+          # Game files must be in the root of the archive
+          (cd linux && zip -r ../mfce_linux.zip .)
       - name: Upload to Cloudreve
         uses: bxb100/action-upload@v0
         with:
