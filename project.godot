@@ -286,6 +286,10 @@ m_extra={
 
 joypads/ignore_joypad_on_unfocused_application=true
 
+[internationalization]
+
+rendering/root_node_layout_direction=1
+
 [layer_names]
 
 2d_physics/layer_1="player"
