@@ -30,7 +30,7 @@ Windows and Linux interim builds are compiled by the GitHub Actions workflow on 
 
 ## Running from source
 
-This project targets a [patched build of **Godot 4.7.3-rc1**](https://nx.wtf/s/aVtZ?path=Software%2FGodot-TE) with rendering fixes. You will run into problems if you use other Godot versions, including official builds. You can [compile that fork yourself](https://github.com/Thunder-Engine-Dev/godot-te/tree/4.7) if needed.
+This project targets a [patched build of **Godot 4.7.3**][godot-thunder-releases] with rendering fixes. You will run into problems if you use other Godot versions, including official builds. You can [compile that engine yourself][godot-thunder-link] if needed.
 
 Thunder Engine is included as a git submodule. Clone recursively:
 
@@ -52,12 +52,12 @@ Change the path in Project Settings if needed.
 
 ### Exporting to Windows and Linux
 
-Windows and Linux x86-64 exports are supported. Download the [templates](https://nx.wtf/s/aVtZ?path=Software%2FGodot-TE) and point the Export Manager at them.
+Windows and Linux x86-64 exports are supported. Download the [templates][godot-thunder-releases] and point the Export Manager at them.
 Pick the Windows or Linux preset and click Export Project.
 
 ### Exporting to Other Platforms
 
-If you want to port the game to other platforms or architectures, compile a matching release template from [this Godot fork](https://github.com/Thunder-Engine-Dev/godot-te/tree/4.7). Stock templates should not be used with MFCE or any Thunder Engine game.
+If you want to port the game to other platforms or architectures, compile a matching release template from [this Godot fork][godot-thunder-link]. Stock templates should not be used with MFCE or any Thunder Engine game.
 
 You will also need to compile [the music library](https://github.com/Thunder-Engine-Dev/godot-openmpt) for the desired architecture and add it to [openmpt.gdextension](addons/godot-openmpt/openmpt.gdextension).
 
@@ -118,3 +118,5 @@ The [engine/](engine/) submodule's original source code is licensed under the [B
 [mf-wiki]: https://en.wiki.marioforever.net/wiki/Mario_Forever
 [workflow-img]: https://img.shields.io/github/actions/workflow/status/meteo-dream/mf-community-edition/workflows%2Fgodot-ci.yml
 [workflow-link]: https://nx.wtf/s/2GqcQ
+[godot-thunder-link]: https://github.com/Thunder-Engine-Dev/godot-thunder
+[godot-thunder-releases]: https://github.com/Thunder-Engine-Dev/godot-thunder/releases

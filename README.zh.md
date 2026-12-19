@@ -30,7 +30,7 @@ Windows 和 Linux 的临时构建版会由 GitHub Actions 工作流在每次提�
 
 ## 从源代码运行
 
-本项目基于 [经过修改的 **Godot 4.7.1-rc2**](https://nx.wtf/s/aVtZ?path=Software%2FGodot-TE) 构建，其中包含渲染相关的修复。如果使用其他 Godot 版本（包括官方版本），可能会遇到问题。如有需要，你也可以[自行编译该分支](https://github.com/Thunder-Engine-Dev/godot-te/tree/4.7)。
+本项目基于 [经过修改的 **Godot 4.7.3**][godot-thunder-releases] 构建，其中包含渲染相关的修复。如果使用其他 Godot 版本（包括官方版本），可能会遇到问题。如有需要，你也可以[自行编译该分支][godot-thunder-link]。
 
 Thunder Engine 以 Git 子模块的形式包含在项目中。请递归克隆：
 
@@ -51,13 +51,13 @@ git submodule update --init --recursive
 
 ## 导出到 Windows 和 Linux
 
-支持 Windows 和 Linux x86-64 导出。下载 [导出模板](https://nx.wtf/s/aVtZ?path=Software%2FGodot-TE)，然后在导出模板管理器中指定模板的位置。
+支持 Windows 和 Linux x86-64 导出。下载 [导出模板][godot-thunder-releases]，然后在导出模板管理器中指定模板的位置。
 
 选择 Windows 或 Linux 预设，点击导出项目。
 
 ### 导出到其他平台
 
-如果希望将游戏移植到其他平台或架构，请从 [这个 Godot 分支](https://github.com/Thunder-Engine-Dev/godot-te/tree/4.7) 编译相应的发行版模板。MFCE 或任何 Thunder Engine 游戏都**不应**使用官方标准模板。
+如果希望将游戏移植到其他平台或架构，请从 [这个 Godot 分支][godot-thunder-link] 编译相应的发行版模板。MFCE 或任何 Thunder Engine 游戏都**不应**使用官方标准模板。
 
 此外，还需要为目标架构编译 [音乐库](https://github.com/Thunder-Engine-Dev/godot-openmpt)，并将其添加到 [openmpt.gdextension](addons/godot-openmpt/openmpt.gdextension)。
 
@@ -117,3 +117,5 @@ git submodule update --init --recursive
 [discord-link]: https://discord.gg/VwgV6GmwXv
 [mf-wiki]: https://zh.wiki.marioforever.net/wiki/Mario_Forever
 [workflow-img]: https://img.shields.io/github/actions/workflow/status/meteo-dream/mf-community-edition/workflows%2Fgodot-ci.yml
+[godot-thunder-link]: https://github.com/Thunder-Engine-Dev/godot-thunder
+[godot-thunder-releases]: https://github.com/Thunder-Engine-Dev/godot-thunder/releases
