@@ -38,8 +38,8 @@
 [ext_resource type="PackedScene" uid="uid://dwj5s6427oy2q" path="res://engine/tilesets/rockland/scenes/big_clouds_face.tscn" id="34_ekwhk"]
 [ext_resource type="Texture2D" uid="uid://vmkr0eaks2fr" path="res://gfx/fancy_graphics/bighill.png" id="34_tfrin"]
 [ext_resource type="Texture2D" uid="uid://6bwpp568bmq0" path="res://gfx/fancy_graphics/giant_clouds.png" id="35_evjbb"]
-[ext_resource type="Texture2D" uid="uid://bmasn65vobox6" path="res://engine/tilesets/overworld/gfx/tree_animated.png" id="38_ckmdq"]
 [ext_resource type="PackedScene" uid="uid://dwih13maquoyl" path="res://objects/harder_design_node/harder_design_node.tscn" id="38_ylmyp"]
+[ext_resource type="PackedScene" uid="uid://b3jqtum7vjukj" path="res://engine/tilesets/overworld/scenes/tree_animated.tscn" id="39_ekwhk"]
 
 [sub_resource type="Gradient" id="Gradient_pk0lj"]
 colors = PackedColorArray(0.231373, 0.482353, 0.639216, 1, 0.94902, 0.992157, 0.988235, 1)
@@ -301,70 +301,6 @@ animations = [{
 "loop": 0,
 "name": &"grin",
 "speed": 5.0
-}]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ee0id"]
-atlas = ExtResource("38_ckmdq")
-region = Rect2(0, 0, 36, 96)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_tkesj"]
-atlas = ExtResource("38_ckmdq")
-region = Rect2(36, 0, 36, 96)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_c36yd"]
-atlas = ExtResource("38_ckmdq")
-region = Rect2(72, 0, 36, 96)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_u7657"]
-atlas = ExtResource("38_ckmdq")
-region = Rect2(108, 0, 36, 96)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_oa8jt"]
-atlas = ExtResource("38_ckmdq")
-region = Rect2(144, 0, 36, 96)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7imai"]
-atlas = ExtResource("38_ckmdq")
-region = Rect2(180, 0, 36, 96)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_7k5ki"]
-atlas = ExtResource("38_ckmdq")
-region = Rect2(216, 0, 36, 96)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_p6jda"]
-atlas = ExtResource("38_ckmdq")
-region = Rect2(252, 0, 36, 96)
-
-[sub_resource type="SpriteFrames" id="SpriteFrames_wy1ag"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_ee0id")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_tkesj")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_c36yd")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_u7657")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_oa8jt")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7imai")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_7k5ki")
-}, {
-"duration": 1.0,
-"texture": SubResource("AtlasTexture_p6jda")
-}],
-"loop": 1,
-"name": &"default",
-"speed": 8.0
 }]
 
 [node name="Level4-1" type="Node2D" unique_id=1749297293]
@@ -950,11 +886,8 @@ position = Vector2(8880, 192)
 texture = ExtResource("35_evjbb")
 metadata/_edit_lock_ = true
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1767181228]
+[node name="AnimatedSprite2D" parent="." unique_id=440107223 instance=ExtResource("39_ekwhk")]
 position = Vector2(1440, 320)
-sprite_frames = SubResource("SpriteFrames_wy1ag")
-autoplay = "default"
-centered = false
 
 [node name="Node2D2" type="Node2D" parent="." unique_id=846881266]
 
