@@ -96,7 +96,7 @@ func _physics_process(delta: float) -> void:
 	
 	if !antiafk_enabled: return
 	
-	if !player || player.no_movement || player.completed || player.warp != player.Warp.NONE: return
+	if !player || player.no_movement || player.completed || player.warp != player.Warp.NONE || player.ignore_input: return
 	timer += delta
 	
 	if (
