@@ -1857,7 +1857,6 @@ hammer_bros_jumping_type = 2
 
 [node name="HammerBroJumpMarker10" parent="." unique_id=1326838851 instance=ExtResource("39_ndykv")]
 position = Vector2(1408, 1248)
-hammer_bros_jumping_type = 2
 
 [node name="HammerBroJumpMarker3" parent="." unique_id=801423832 instance=ExtResource("39_ndykv")]
 position = Vector2(1504, 96)
