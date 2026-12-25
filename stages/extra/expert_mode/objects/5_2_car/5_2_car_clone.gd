@@ -79,10 +79,12 @@ func reset_car() -> void:
 	collision = false
 	set_collision_mask_value(6, false)
 	
-	(func():
-		position = init_pos
-		reset_physics_interpolation()
-	).call_deferred()
+	_reset_position.call_deferred()
+
+
+func _reset_position() -> void:
+	position = init_pos
+	reset_physics_interpolation()
 
 
 func activate() -> void:

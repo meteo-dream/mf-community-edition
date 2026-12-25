@@ -11,7 +11,7 @@ const LAUGHING = preload("res://engine/objects/enemies/thwomp/sounds/laughing.wa
 @export var health: int = 5:
 	set(to):
 		health = to
-		(func() -> void: health_changed.emit(health)).call_deferred()
+		_emit_health_changed.call_deferred()
 ## Projectile health, will remove a point from [member health] when it hits 0
 @export var hardness: int = 5
 @export var invincible_duration: float = 2
@@ -74,6 +74,10 @@ var step_2_counter: float
 var step_5_dir: int = 0
 var step_5_timer: float = 0
 var portraits_active: bool
+
+
+func _emit_health_changed() -> void:
+	health_changed.emit(health)
 
 
 func _ready() -> void:

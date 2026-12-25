@@ -18,7 +18,6 @@ var _skippable_plus: bool
 var _crossfade: bool = SettingsManager.get_tweak("replace_circle_transitions_with_fades", false)
 
 var walked: bool = false
-var credits_finished: bool = false
 
 func _enter_tree() -> void:
 	print('[Cutscene] altered time scale from %s' % Engine.time_scale)
@@ -89,13 +88,17 @@ func _time(t: float) -> void:
 	await get_tree().create_timer(t, false).timeout
 
 func _physics_process(_delta: float) -> void:
-	if toad.progress_ratio >= 1 && !walked:
+	if !walked:
+		if toad.progress_ratio < 1:
+			return
 		walked = true
 		_flow_stare()
-	
-	if (buziol_credits.global_position.y + buziol_credits.texture.get_height()) < 0:
-		var tw = create_tween()
-		tw.tween_property(press_key, "modulate:a", 1, 1)
+
+	if buziol_credits.global_position.y + buziol_credits.texture.get_height() >= 0:
+		return
+
+	set_physics_process(false)
+	create_tween().tween_property(press_key, ^"modulate:a", 1.0, 1.0)
 
 func _unhandled_input(event: InputEvent):
 	if !_skippable: return

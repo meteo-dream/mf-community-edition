@@ -14,38 +14,51 @@ var center: Vector2
 
 
 func _ready() -> void:
-	# Sprite setting
-	(func():
-		if !sprite_node:
-			for i in get_children():
-				if i is AnimatedSprite2D or i is Sprite2D:
-					sprite_node = i
-					break
-		if !_rotating_dir:
-			_rotating_dir = [-1, 1].pick_random()
-		if is_zero_approx(speed.x):
-			speed.x = _rotating_dir * Thunder.rng.get_randf_range(default_speed_x_min, default_speed_x_max)
-		if !_fancy_effects_enabled():
-			scale.y = -scale.y
-			speed.y /= 1.5
-			speed.x /= 2
-			gravity_scale /= 2.5
-	).call_deferred()
+	_initialize_corpse.call_deferred()
 	
 	_center()
 	var pos_to: Vector2 = (pos - center).project(Vector2.UP).rotated(global_rotation)
 	
 	if respawn_delay > 0:
 		get_tree().create_timer(respawn_delay, false, true).timeout.connect(
-			func() -> void:
-				add_sibling(body)
-				body.global_position = (
-					center + pos_to.rotated(body.global_rotation) - Vector2.RIGHT \
-					* -1 * (get_viewport_rect().size.x / 2 + 80 + respawn_offset)
-				)
-				body.reset_physics_interpolation()
-				queue_free()
+			_respawn.bind(pos_to)
 		)
+
+
+func _respawn(pos_to: Vector2) -> void:
+	if !is_instance_valid(body):
+		queue_free()
+		return
+	add_sibling(body)
+	body.global_position = (
+		center + pos_to.rotated(body.global_rotation) + Vector2.RIGHT \
+		* (get_viewport_rect().size.x / 2 + 80 + respawn_offset)
+	)
+	body.reset_physics_interpolation()
+	body = null
+	queue_free()
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(body) && !body.get_parent():
+		body.free()
+
+
+func _initialize_corpse() -> void:
+	if !sprite_node:
+		for i in get_children():
+			if i is AnimatedSprite2D or i is Sprite2D:
+				sprite_node = i
+				break
+	if !_rotating_dir:
+		_rotating_dir = [-1, 1].pick_random()
+	if is_zero_approx(speed.x):
+		speed.x = _rotating_dir * Thunder.rng.get_randf_range(default_speed_x_min, default_speed_x_max)
+	if !_fancy_effects_enabled():
+		scale.y = -scale.y
+		speed.y /= 1.5
+		speed.x /= 2
+		gravity_scale /= 2.5
 
 
 func _physics_process(delta: float) -> void:

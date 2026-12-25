@@ -9,7 +9,7 @@ const CHEEP_GREEN = preload("res://engine/objects/enemies/cheeps/cheep_green.tsc
 @export var health: int = 5:
 	set(to):
 		health = to
-		(func() -> void: health_changed.emit(health)).call_deferred()
+		_emit_health_changed.call_deferred()
 @export var attack_interval: float = 1.0
 @export var attack_speed: Vector2 = Vector2(187.5, 0)
 @export var death_speed: float = 175
@@ -33,6 +33,11 @@ var died: bool
 @onready var fins: AnimatedSprite2D = $Sprite/Fins
 
 var hud: CanvasLayer
+
+
+func _emit_health_changed() -> void:
+	health_changed.emit(health)
+
 
 func _ready() -> void:
 	super()
