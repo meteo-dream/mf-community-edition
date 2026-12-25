@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b7110mmxk7xvr"]
+
+[ext_resource type="Texture2D" uid="uid://crgf5xxx3jvlu" path="res://engine/tilesets/overworld/gfx/hard_block_only.png" id="1_p7gf4"]
+
+[sub_resource type="Gradient" id="Gradient_e2uvj"]
+colors = PackedColorArray(1, 1, 1, 0.7647059, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xrivr"]
+gradient = SubResource("Gradient_e2uvj")
+width = 32
+height = 32
+fill = 1
+fill_to = Vector2(0.875, 0.625)
+metadata/_snap_enabled = true
+metadata/_snap_count = 8
+
+[node name="SpikeroofIndicator" type="Sprite2D" unique_id=1162509894]
+clip_children = 1
+texture = SubResource("GradientTexture2D_xrivr")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=818684762]
+texture = ExtResource("1_p7gf4")
