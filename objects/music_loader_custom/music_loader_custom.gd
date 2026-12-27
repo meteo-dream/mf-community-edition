@@ -153,7 +153,8 @@ func _ready_mus_hacks() -> void:
 	
 	var scene_path: String = _level.scene_file_path
 	is_squario = _level is Stage2D && "/extra/squario" in scene_path
-	bgm_tweak = SettingsManager.get_tweak("bgm_as_in_version", 0)
+	var version = SettingsManager.get_tweak("bgm_as_in_version", 0)
+	bgm_tweak = int(version) if Data.is_save_integer(version) else 0
 	if is_squario:
 		bgm_tweak = int(SettingsManager.get_tweak("squario_music", 1))
 		if bgm_tweak == 2:
@@ -195,9 +196,10 @@ func _music_tracks() -> Array[Resource]:
 
 
 func _change_music(ind: int, ch_id: int) -> void:
-	if current_music.size() <= ind: return
+	var track := track_at(ind)
+	if !track: return
 	var options = [
-		current_music[ind],
+		track,
 		ch_id,
 		{
 			&"ignore_pause": !can_pause, 
@@ -228,15 +230,6 @@ func _change_music(ind: int, ch_id: int) -> void:
 		music_buffered.emit(ind)
 		buffer = options
 
-func play_or_buffer(ind: int = index, ch_id: int = channel_id) -> void:
-	if !Audio._music_channels.has(ch_id) || !is_instance_valid(Audio._music_channels[ch_id]):
-		return
-	if !buffer.is_empty():
-		buffer[0] = current_music[ind]
-		buffer[1] = ch_id
-	
-	index = ind
-
 func play_buffered(buffered_to_play: Array = buffer) -> bool:
 	if buffered_to_play.is_empty(): return false
 	if buffered_to_play.size() < 3: return false
@@ -265,7 +258,7 @@ func _fade_in_tweak(player, ind: int) -> void:
 		return
 	if ind == 0 && !ignore_fade_in_tweak && is_instance_valid(player):
 		player.volume_db = -59
-		var to_vol = volume_db[ind] if volume_db.size() >= ind else 0.0
+		var to_vol = volume_db[ind] if ind < volume_db.size() else 0.0
 		Audio.fade_music_1d_player(player, to_vol, 0.5 / Engine.time_scale, Tween.TRANS_CUBIC, false, Tween.EASE_OUT)
 
 

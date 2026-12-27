@@ -422,7 +422,7 @@ func _apply_mc_suspended_rules(profile: ProfileManager.Profile) -> int:
 	profile.data.saved_values = saved_values
 	profile.data.erase("saved_player_state")
 	profile.data.custom_technical_values = Data.technical_values.custom_saved_values.duplicate(true)
-	profile.data.remaining_continues = Data.technical_values.remaining_continues
+	profile.data.remaining_continues = int(Data.technical_values.remaining_continues)
 	return lives
 
 
@@ -476,8 +476,8 @@ func _fill_suspended_titles(data: Dictionary) -> void:
 
 func _current_suspended() -> ProfileManager.Profile:
 	var current := ProfileManager.current_profile
-	var suspended: ProfileManager.Profile = ProfileManager.profiles.get("suspended")
-	if !current || current.name.is_empty() || !suspended:
+	var suspended = ProfileManager.profiles.get("suspended")
+	if !current || current.name.is_empty() || !(suspended is ProfileManager.Profile):
 		return null
 	var saved_profile = suspended.data.get("saved_profile")
 	if !(saved_profile is String) || saved_profile != current.name:
@@ -527,7 +527,8 @@ func _patch_suspended_progress() -> void:
 	if !profile:
 		SecretsManager.set_save_icon()
 		return
-	if profile.data.get("scene") != Scenes.current_scene.scene_file_path:
+	if profile.data.get("scene") != Scenes.current_scene.scene_file_path \
+			|| !Data.valid_saved_values(profile.data.get("saved_values")):
 		SecretsManager.set_save_icon()
 		return
 	if _is_world_1_1():

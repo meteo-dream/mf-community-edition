@@ -97,12 +97,7 @@ func _on_http_get(result: int, response_code: int, headers: PackedStringArray, b
 			update_checking.text = "error!\nplease check your internet connection"
 		return
 	
-	if dict.is_empty():
-		return _checking_throw_error()
-	print(dict)
-	if dict.get("gameName", "") != game_key:
-		return _checking_throw_error()
-	if !("version" in dict && typeof(dict.version) == TYPE_FLOAT):
+	if !_valid_update(dict):
 		return _checking_throw_error()
 	
 	if checking_tween: checking_tween.kill()
@@ -153,6 +148,15 @@ func _on_http_get(result: int, response_code: int, headers: PackedStringArray, b
 	
 	url_open = dict.get("openTo", "")
 	found_update.emit()
+
+
+func _valid_update(data: Dictionary) -> bool:
+	if data.get("gameName") != game_key || typeof(data.get("version")) not in [TYPE_INT, TYPE_FLOAT]:
+		return false
+	for field in ["versionPretty", "whyToUpdate", "openTo"]:
+		if !(data.get(field, "") is String):
+			return false
+	return true
 
 
 func _checking_throw_error(soft: bool = false) -> void:

@@ -14,7 +14,7 @@ var hover_count: int = 0
 @onready var canvas_layer: CanvasLayer = $CanvasLayer
 
 @export var camera_ref: NodePath
-@onready var camera: Camera2D = get_node_or_null(camera_ref)
+@onready var camera := get_node_or_null(camera_ref) as Camera2D
 
 var _saved_mouse_pos: Vector2
 

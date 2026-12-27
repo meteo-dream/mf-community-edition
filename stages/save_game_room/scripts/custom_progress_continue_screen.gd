@@ -20,14 +20,15 @@ func _valid_suspended_data(data: Dictionary) -> bool:
 		return false
 	if !(ProfileManager.profiles.get(saved_profile) is ProfileManager.Profile):
 		return false
-	if !(data.get("saved_profile_data") is Dictionary) || !(data.get("saved_values") is Dictionary):
+	if !(data.get("saved_profile_data") is Dictionary) || !Data.valid_saved_values(data.get("saved_values")):
 		return false
 	if !(data.get("title_prefix") is String) || !(data.get("title_level") is String):
 		return false
-	if !(data.get("custom_technical_values", {}) is Dictionary):
+	var custom = data.get("custom_technical_values", {})
+	if !(custom is Dictionary) || !(custom.get("mc_hit_ids", []) is Array):
 		return false
 	var continues = data.get("remaining_continues", 0)
-	if !(continues is int || continues is float):
+	if !Data.is_save_integer(continues):
 		return false
 	var path = data.get("scene")
 	if !(path is String) || path.is_empty():
@@ -38,7 +39,7 @@ func _valid_suspended_data(data: Dictionary) -> bool:
 
 func suspended_game_logic() -> void:
 	# Keep fallback changes local to this continue screen.
-	profile = ProfileManager.profiles.suspended.data.duplicate()
+	profile = ProfileManager.profiles.suspended.data.duplicate(true)
 	var character := "Mario" if profile.saved_profile_data.get("mario_forever_expert") else ""
 	var state = profile.get("saved_player_state", "small")
 	var _suit: PlayerSuit
@@ -86,13 +87,14 @@ func suspended_game_logic() -> void:
 		cursed_preview.visible = true
 		cursed_preview.play(&"walk")
 		var actual_profile = ProfileManager.profiles.get(profile.get(&"saved_profile"))
-		if actual_profile && actual_profile.data.get(&"lives"):
-			profile.saved_profile_data.lives = actual_profile.data.lives
-			profile.saved_values.lives = actual_profile.data.lives
-		if actual_profile && actual_profile.data.get(&"deaths"):
-			profile.saved_profile_data.deaths = actual_profile.data.deaths
-			profile.saved_values.deaths = actual_profile.data.deaths
-			profile.saved_profile_data.died = true
+		if actual_profile is ProfileManager.Profile && Data.is_save_integer(actual_profile.data.get(&"lives")):
+			profile.saved_profile_data.lives = int(actual_profile.data.lives)
+			profile.saved_values.lives = int(actual_profile.data.lives)
+		if actual_profile is ProfileManager.Profile && Data.is_save_integer(actual_profile.data.get(&"deaths")):
+			profile.saved_profile_data.deaths = int(actual_profile.data.deaths)
+			profile.saved_values.deaths = int(actual_profile.data.deaths)
+			if profile.saved_values.deaths > 0:
+				profile.saved_profile_data.died = true
 	Scenes.custom_scenes.pause.open_blocked = true
 	
 	

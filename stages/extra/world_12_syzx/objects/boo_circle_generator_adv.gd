@@ -4,14 +4,13 @@ extends "res://engine/objects/enemies/paratroopas/paratroopa_circle_generator.gd
 var _tweak: bool
 
 func _ready() -> void:
-	if Engine.is_editor_hint(): return
+	if Engine.is_editor_hint() || !troopa || !troopa.can_instantiate(): return
 	_tweak = ProfileManager.current_profile.data.get("advanced_edition", false)
 	for i in amount:
 		var angle: float = float(i) * (360 / float(amount))
-		if !troopa: return
 		var troopa_ins := troopa.instantiate()
 		if !troopa_ins: return
-		if !(troopa_ins is Node2D) || !troopa_ins.is_in_group(&"#circle"):
+		if !_is_circle_member(troopa_ins):
 			troopa_ins.free()
 			return
 		troopa_ins.random_phase = false
