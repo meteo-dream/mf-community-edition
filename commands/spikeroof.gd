@@ -243,9 +243,10 @@ func patch_level() -> void:
 			if upper:
 				spike_ceiling.follow_upper_ceiling(upper)
 			spike_ceiling.activated_area = Rect2(0.0, -1280.0, 14200.0, 20000.0)
-			var tilem := Scenes.current_scene.get_node_or_null(^"Layer0") as TileMapLayer
-			if tilem:
-				_patch_cell(tilem, Vector2i(283, 8), 7, Vector2i.ZERO, 3)
+			if scene_name == "hardcore_2-3":
+				var layer := Scenes.current_scene.get_node_or_null(^"Layer0") as TileMapLayer
+				if layer:
+					_patch_cell(layer, Vector2i(283, 8), 7, Vector2i.ZERO, 3)
 		"expert_level_3-2":
 			spike_ceiling.room_stops[Rect2(0, -512, 640, 480)] = 288.0
 		"level_6-2", "expert_level_6-2":
