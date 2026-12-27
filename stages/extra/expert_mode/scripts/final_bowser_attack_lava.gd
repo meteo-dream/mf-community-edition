@@ -22,7 +22,7 @@ func _ready() -> void:
 	#lava_children.resize(21)
 	#lava_children[0] = lava_base
 	for i in 20:
-		var more_lava = lava_base.duplicate()
+		var more_lava = lava_base.duplicate(Node.DUPLICATE_SIGNALS | Node.DUPLICATE_GROUPS | Node.DUPLICATE_SCRIPTS)
 		more_lava.position.x = 32 * (i + 1)
 		lava_bowser.add_child(more_lava)
 		#lava_children[i + 1] = more_lava

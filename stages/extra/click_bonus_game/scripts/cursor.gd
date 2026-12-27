@@ -14,7 +14,7 @@ var hover_count: int = 0
 @onready var canvas_layer: CanvasLayer = $CanvasLayer
 
 @export var camera_ref: NodePath
-@onready var camera: Camera2D = get_node(camera_ref)
+@onready var camera: Camera2D = get_node_or_null(camera_ref)
 
 var _saved_mouse_pos: Vector2
 
@@ -24,6 +24,8 @@ func _ready() -> void:
 
 
 func _physics_process(_delta: float) -> void:
+	if !is_instance_valid(camera):
+		return
 	area_2d.global_position = _saved_mouse_pos + camera.offset
 
 func _process(delta: float) -> void:
@@ -31,6 +33,8 @@ func _process(delta: float) -> void:
 
 
 func _input(event) -> void:
+	if !is_instance_valid(camera):
+		return
 	if event is InputEventMouseMotion:
 		_saved_mouse_pos = event.global_position
 		area_2d.global_position = _saved_mouse_pos + camera.offset

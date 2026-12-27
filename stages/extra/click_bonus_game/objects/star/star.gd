@@ -9,7 +9,6 @@ var counter: float = 0
 
 var velocity = Vector2(100, 0)
 var moving = 0
-var timer = Timer.new()
 
 @onready var bonus_star: Sprite2D = $BonusStar
 
