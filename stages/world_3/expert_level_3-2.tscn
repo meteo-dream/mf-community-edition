@@ -258,7 +258,6 @@ uppercase = true
 script = ExtResource("8_hxak8")
 tween_to = 224
 action_after_sec = 3.0
-change_scene = "res://stages/extra/expert_mode/otherworld/level_9.tscn"
 skip_suspended_profile_save = false
 circle_transition_center_on_player = true
 

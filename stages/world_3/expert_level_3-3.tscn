@@ -828,7 +828,6 @@ position = Vector2(320, -32)
 script = ExtResource("7_d6oxt")
 speed_sec = 1.0
 action_after_sec = 3.0
-change_scene = "res://stages/world_3/expert_level_other_3-3.tscn"
 skip_suspended_profile_save = false
 circle_transition_center_on_player = true
 
