@@ -3,3 +3,4 @@
 *.TMP
 ~lib*.dll
 ~lib*.so
+tools/qa_harness/
