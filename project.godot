@@ -66,6 +66,7 @@ thunder_settings/custom_mouse_cursor_path="res://engine/components/ui/generic/te
 thunder_settings/tweaks/f3_keybind=false
 thunder_settings/tweaks/f4_keybind=false
 thunder_settings/tweaks/vignette=false
+thunder_settings/tweaks/always_classic_world_texts_on_maps=false
 thunder_settings/tweaks/additional_save_pipes=true
 thunder_settings/tweaks/legacy_bullet_launcher_not_shooting_range=true
 thunder_settings/tweaks/revamp_item_shop=false

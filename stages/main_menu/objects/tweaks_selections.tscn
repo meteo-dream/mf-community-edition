@@ -1055,6 +1055,12 @@ tweak_name = "vignette"
 tweak_title_text = "screen vignette (from 6.0+)"
 tweak_description_text = "adds a \"crt-like\" overlay on the screen."
 
+[node name="ClassicWorldTexts" parent="Aesthetic" unique_id=1664075312 instance=ExtResource("15_mxo6u")]
+layout_mode = 2
+tweak_name = "always_classic_world_texts_on_maps"
+tweak_title_text = "always classic world texts on maps"
+tweak_description_text = "at maximum graphics quality, map titles and the flashing \"jump button to start\" prompt use their classic medium-quality style. other graphics stay at maximum quality."
+
 [node name="HBoxContainer31" parent="Aesthetic" unique_id=1922908168 instance=ExtResource("15_mxo6u")]
 layout_mode = 2
 tweak_name = "no_audio_effects"
