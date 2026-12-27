@@ -24,7 +24,6 @@ const MID_LEVEL_ITEM_STORE = preload("res://objects/antiafk_expert_mode/item_sto
 var timer: float
 @onready var timer_2: float = call_every
 var warned: int
-var called: int
 var tw: Tween
 var tw2: Tween
 
@@ -35,6 +34,8 @@ var item: String
 var item_need_help: bool = true
 var store_cooldown: float
 var _prev_pause_bool: bool
+var _store_open: bool
+var _store_scene: Node
 var active_store: Control
 
 @onready var label: Label = $Label
@@ -76,7 +77,10 @@ func _physics_process(delta: float) -> void:
 	var player = Thunder._current_player
 	update_item_stock_content()
 	
-	if player && !player.completed:
+	if !player || player.no_movement || player.ignore_input || player.warp != Player.Warp.NONE || player.completed:
+		return
+
+	if !is_instance_valid(active_store):
 		if Input.is_action_just_pressed(&"m_extra") && !Input.is_action_pressed(&"a_tab"):
 			if item_stock.has_node(item):
 				if tw2: tw2.kill()
@@ -88,7 +92,6 @@ func _physics_process(delta: float) -> void:
 			else:
 				empty_item_stock()
 		elif item_store_enabled && store_cooldown <= 0.0:
-			if is_instance_valid(active_store): return
 			if Input.is_action_pressed(&"m_up") && Input.is_action_pressed(&"a_tab"):
 				store_cooldown = 0.65
 				open_item_shop()
@@ -96,7 +99,6 @@ func _physics_process(delta: float) -> void:
 	
 	if !antiafk_enabled: return
 	
-	if !player || player.no_movement || player.completed || player.warp != player.Warp.NONE || player.ignore_input: return
 	timer += delta
 	
 	if (
@@ -108,14 +110,13 @@ func _physics_process(delta: float) -> void:
 		if warned != 0:
 			stop_warning()
 		warned = 0
-		called = 0
 		return
 	
 	if timer > afk_warning_delay && warned == 0:
 		warned = 1
 		afk_warning()
 		
-	if timer > afk_delay && (called < max_calls || get_tree().get_node_count_in_group(&"antiafk_enemy") < max_calls):
+	if timer > afk_delay && get_tree().get_node_count_in_group(&"antiafk_enemy") < max_calls:
 		if timer_2 < call_every:
 			timer_2 += delta
 		else:
@@ -153,16 +154,19 @@ func empty_item_stock() -> void:
 func open_item_shop() -> void:
 	var _sfx = CharacterManager.get_sound_replace(MESSAGE_BLOCK, MESSAGE_BLOCK, "message_box", false)
 	Audio.play_1d_sound(_sfx, true, {ignore_pause = true})
+	_store_open = true
+	_store_scene = Scenes.current_scene
 	get_tree().paused = true
 	
-	if "disable_pause_menu" in Scenes.current_scene:
-		_prev_pause_bool = Scenes.current_scene.get(&"disable_pause_menu")
-		Scenes.current_scene.set(&"disable_pause_menu", true)
+	if "disable_pause_menu" in _store_scene:
+		_prev_pause_bool = _store_scene.get(&"disable_pause_menu")
+		_store_scene.set(&"disable_pause_menu", true)
 	
 	var item_store = MID_LEVEL_ITEM_STORE.instantiate()
 	item_store.modulate.a = 0.0
 	add_child(item_store)
 	active_store = item_store
+	item_store.tree_exiting.connect(return_to_game, CONNECT_ONE_SHOT)
 	item_store.antiafk_ref_node = self
 	#item_store.msgbox_ref_node = self
 	
@@ -185,7 +189,6 @@ func afk_logic(player: Player) -> void:
 	var cam = Thunder._current_camera
 	if !cam:
 		return
-	called += 1
 	var lak = AIMING_LAKITU.instantiate()
 	lak.does_respawn = false
 	lak.pitching_interval_max = 5
@@ -210,8 +213,9 @@ func stop_warning() -> void:
 	label.modulate.a = 0.0
 
 func return_to_game() -> void:
-	#process_mode = Node.PROCESS_MODE_INHERIT
+	if !_store_open: return
+	_store_open = false
+	if is_instance_valid(_store_scene) && "disable_pause_menu" in _store_scene:
+		_store_scene.set(&"disable_pause_menu", _prev_pause_bool)
+	_store_scene = null
 	get_tree().paused = false
-	#activated = false
-	if "disable_pause_menu" in Scenes.current_scene:
-		Scenes.current_scene.set(&"disable_pause_menu", _prev_pause_bool)

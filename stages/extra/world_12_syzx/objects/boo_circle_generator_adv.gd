@@ -9,9 +9,11 @@ func _ready() -> void:
 	for i in amount:
 		var angle: float = float(i) * (360 / float(amount))
 		if !troopa: return
-		var troopa_ins: Node2D = troopa.instantiate() as Node2D
+		var troopa_ins := troopa.instantiate()
 		if !troopa_ins: return
-		if !troopa_ins.is_in_group(&"#circle"): return
+		if !(troopa_ins is Node2D) || !troopa_ins.is_in_group(&"#circle"):
+			troopa_ins.free()
+			return
 		troopa_ins.random_phase = false
 		troopa_ins.amplitude = amplitude
 		troopa_ins.phase = angle

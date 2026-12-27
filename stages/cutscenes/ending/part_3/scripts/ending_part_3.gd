@@ -13,6 +13,7 @@ const BOBAS_MARIO_3 = preload("res://stages/cutscenes/ending/part_3/sounds/bobas
 const BOBAS_MARIO_JUMP = preload("res://stages/cutscenes/ending/part_3/sounds/bobas_mario_jump.wav")
 
 var _original_time_scale: float
+var _transition_started: bool
 var _skippable: bool
 var _crossfade: bool = SettingsManager.get_tweak("replace_circle_transitions_with_fades", false)
 
@@ -76,10 +77,11 @@ func _physics_process(_delta: float) -> void:
 func _unhandled_input(event: InputEvent):
 	if !_skippable: return
 	if event.is_action_pressed(&"ui_cancel"):
-		_skippable = false
 		_fade_out()
 
 func _fade_out() -> void:
+	if _transition_started: return
+	_transition_started = true
 	_skippable = false
 	
 	_restore()

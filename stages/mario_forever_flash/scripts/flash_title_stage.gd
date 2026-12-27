@@ -39,9 +39,10 @@ func _ready() -> void:
 	
 	await get_tree().create_timer(6.0, false).timeout
 	
-	if controls.focused: return
+	if started || controls.focused: return
 	_menu_fade_in()
 	await get_tree().create_timer(0.8, false).timeout
+	if started: return
 	controls.focused = true
 
 func _menu_fade_in() -> void:
@@ -97,5 +98,7 @@ func _input(event: InputEvent) -> void:
 			_set_obj_position(true)
 		_menu_fade_in()
 		await get_tree().physics_frame
+		if started: return
 		await get_tree().physics_frame
+		if started: return
 		controls.focused = true

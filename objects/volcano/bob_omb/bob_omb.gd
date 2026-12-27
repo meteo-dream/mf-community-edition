@@ -71,8 +71,10 @@ func _initiate_explosion() -> void:
 	get_tree().create_timer(1.0, false, true).timeout.connect(_explode, CONNECT_ONE_SHOT)
 
 func _explode() -> void:
+	var sound := Audio.play_sound(explosion_sound, self, false, { ignore_pause = true })
+	if sound:
+		sound.max_distance = 900.0
 	if Thunder.view.is_getting_closer(self, 64):
-		Audio.play_sound(explosion_sound, self, false, { ignore_pause = true })
 		var cam: PlayerCamera2D = Thunder._current_camera
 		if cam && cam.has_method(&"shock_smooth"):
 			cam.shock_smooth(5, 5)

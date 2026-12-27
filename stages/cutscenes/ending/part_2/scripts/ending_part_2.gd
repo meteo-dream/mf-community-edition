@@ -7,6 +7,7 @@ extends LevelCutscene
 @onready var cell_peach = $CellPeach
 
 var _original_time_scale: float
+var _transition_started: bool
 
 var set_looking: bool = false
 var mario_walking: bool = false
@@ -79,7 +80,7 @@ func _flow_mario_enter_castle() -> void:
 	tw.tween_property(mario, "modulate:a", 0.0, 0.5)
 	await _time(1.5)
 	
-	_fade_out()
+	_start_transition()
 
 func _time(t: float) -> void:
 	await get_tree().create_timer(t, false).timeout
@@ -100,10 +101,11 @@ func _physics_process(_delta: float) -> void:
 func _unhandled_input(event: InputEvent):
 	if !skippable: return
 	if event.is_action_pressed(&"ui_cancel"):
-		skippable = false
-		_fade_out()
+		_start_transition()
 
-func _fade_out() -> void:
+func _start_transition() -> void:
+	if _transition_started: return
+	_transition_started = true
 	skippable = false
 	
 	_restore()

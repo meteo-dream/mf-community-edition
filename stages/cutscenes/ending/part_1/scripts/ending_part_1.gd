@@ -24,12 +24,10 @@ const STUN = preload("res://engine/objects/projectiles/sounds/stun.wav")
 @onready var brick_generators = $BrickGenerators
 
 var _original_time_scale: float
-#var has_skipped: bool = false
+var _transition_started: bool
 
 var counter: float = -1.0
 var pipe_broken: bool = false
-
-var trans: bool = false
 
 #var _crossfade: bool = SettingsManager.get_tweak("replace_circle_transitions_with_fades", false)
 
@@ -50,8 +48,7 @@ func _restore() -> void:
 
 
 func _physics_process(delta):
-	if path_follow_2d.progress_ratio >= 1 && !trans:
-		trans = true
+	if path_follow_2d.progress_ratio >= 1:
 		_start_transition()
 	
 	if counter == -1.0: return
@@ -154,10 +151,11 @@ func _flow_intros():
 func _unhandled_input(event: InputEvent):
 	if !skippable: return
 	if event.is_action_pressed(&"ui_cancel"):
-		skippable = false
 		_start_transition()
 
 func _start_transition() -> void:
+	if _transition_started: return
+	_transition_started = true
 	skippable = false
 	
 	_restore()
