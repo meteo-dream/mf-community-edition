@@ -14,9 +14,11 @@ extends MenuSelection
 var lb_client
 
 const SUBMITTED = preload("res://stages/extra/minix/sfx/submitted.wav")
+const SUBMIT_TIMEOUT := 15.0
 
 var is_enabled: bool = true
-var submitting = false
+var submitting := false
+var _submit_timer: Timer
 var has_errored: bool = false
 var dufhdiufsfdoi: bool
 var enter_to_continue_delay: float
@@ -25,9 +27,23 @@ func _ready() -> void:
 	lb_client = starter.leaderboard_client
 	if lb_client:
 		lb_client.submit_finished.connect(_on_submit_finished)
+		_submit_timer = Timer.new()
+		_submit_timer.one_shot = true
+		_submit_timer.process_mode = Node.PROCESS_MODE_ALWAYS
+		_submit_timer.ignore_time_scale = true
+		_submit_timer.timeout.connect(_on_submit_finished.bind(false, 0, ""))
+		add_child(_submit_timer)
 	else:
 		is_enabled = false
 		add_theme_color_override("font_color", Color("c7aaa1"))
+
+
+func _exit_tree() -> void:
+	if submitting:
+		_submit_timer.stop()
+		submitting = false
+		is_enabled = true
+		please_type.visible = false
 
 
 func _handle_select(mouse_input: bool = false) -> void:
@@ -50,16 +66,7 @@ func _handle_select(mouse_input: bool = false) -> void:
 
 func _physics_process(delta: float) -> void:
 	super(delta)
-	if !focused: return
-
-	if submitting:
-		submitting_box.visible = true
-		input_box.visible = false
-		loading.text = "submitting your score..."
-		loading.remove_theme_color_override("font_color")
-		return
-
-	if !please_type.visible: return
+	if !focused || submitting || !please_type.visible: return
 
 	enter_to_continue_delay = move_toward(enter_to_continue_delay, 0.0, delta)
 
@@ -94,6 +101,8 @@ func _physics_process(delta: float) -> void:
 
 
 func try_submitting_record() -> void:
+	if submitting || !is_enabled || !is_instance_valid(lb_client) || !lb_client.is_inside_tree():
+		return
 	enter_to_continue_delay = 0.1
 	_play_sound()
 	Thunder._disconnect(line_edit.focus_exited, _on_line_edit_focus_exited)
@@ -109,16 +118,25 @@ func try_submitting_record() -> void:
 	is_enabled = false
 	line_edit.text = ""
 	enter_to_preview.visible = false
-	await get_tree().physics_frame
+	submitting_box.visible = true
+	input_box.visible = false
+	loading.visible = true
+	loading.text = "submitting your score..."
+	loading.remove_theme_color_override("font_color")
 
 	lb_client.version = ProjectSettings.get_setting("application/thunder_settings/version", 0)
 	lb_client.game = "MINIX"
-	lb_client.submit_record(score, godlikes, time_sec, map_name, username)
+	# A UI timeout must never release the native client or start a second request.
+	_submit_timer.start(SUBMIT_TIMEOUT)
+	if !lb_client.submit_record(score, godlikes, time_sec, map_name, username):
+		_on_submit_finished(false, 0, "")
 
 
-func _on_submit_finished(ok: bool, response_code: int, body: String) -> void:
-	print("submit_finished ok=", ok, " code=", response_code, " body=", body)
+func _on_submit_finished(ok: bool, response_code: int, _body: String) -> void:
+	if !submitting || !is_inside_tree():
+		return
 	submitting = false
+	_submit_timer.stop()
 
 	dufhdiufsfdoi = true
 	enter_to_preview.text = "press enter to continue"

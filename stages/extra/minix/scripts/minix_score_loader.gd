@@ -16,8 +16,7 @@ var default_score_values: Dictionary = {
 var score_values: Dictionary = default_score_values.duplicate(true)
 
 @onready var node_2d: Node2D = $"../START/Node2D"
-## Optional GDExtension node; null when libleaderboards failed to load.
-var leaderboard_client
+var leaderboard_client: LeaderboardSession
 
 signal score_loaded
 signal score_saved
@@ -25,6 +24,11 @@ signal score_saved
 
 func _enter_tree() -> void:
 	_ensure_leaderboard_client()
+	Thunder._connect(Data.score_added_arg, _on_score_added)
+
+
+func _exit_tree() -> void:
+	Thunder._disconnect(Data.score_added_arg, _on_score_added)
 
 
 func _ensure_leaderboard_client() -> void:
@@ -32,17 +36,13 @@ func _ensure_leaderboard_client() -> void:
 	if FileAccess.file_exists(_override_path):
 		print(_override_path)
 		return
-	if has_node(^"LeaderboardClient"):
-		leaderboard_client = get_node(^"LeaderboardClient")
+	if is_instance_valid(leaderboard_client):
 		return
 	if !ClassDB.class_exists(&"LeaderboardClient"):
 		print("[Minix Score Manager] Failed to load library!")
 		return
-	var client: Node = ClassDB.instantiate(&"LeaderboardClient")
-	client.name = &"LeaderboardClient"
-	client.process_mode = Node.PROCESS_MODE_ALWAYS
-	add_child(client)
-	leaderboard_client = client
+	leaderboard_client = LeaderboardSession.new()
+	add_child(leaderboard_client)
 
 
 func _ready() -> void:
@@ -50,8 +50,6 @@ func _ready() -> void:
 	Thunder._connect(score_saved, _on_score_loaded)
 	if load_values_on_start:
 		load_score()
-
-	Thunder._connect(Data.score_added_arg, _on_score_added)
 
 
 func load_score() -> void:
@@ -66,6 +64,9 @@ func load_score() -> void:
 	if dict == null:
 		OS.alert("Failed to load saved score_values " + name, "Can't load save file!")
 		return
+	if !(dict is Dictionary) || !(dict.get("settings", {}) is Dictionary):
+		printerr("[Minix Score Manager] Invalid saved scores.")
+		return
 
 	if !"settings" in dict:
 		dict.settings = score_values.settings.duplicate(false)
@@ -73,6 +74,17 @@ func load_score() -> void:
 		for key in score_values.settings.keys():
 			if key in dict.settings: continue
 			dict.settings[key] = score_values.settings[key]
+	var music = dict.settings.minix_music
+	dict.settings.minix_music = int(music) if Data.is_save_integer(music) else -1
+	for key in dict:
+		if !key.begins_with("minix_") && key != "_default":
+			continue
+		var row = dict[key]
+		if !(row is Dictionary) || !Data.is_save_integer(row.get("best", 0)) || !Data.is_save_integer(row.get("last", 0)):
+			printerr("[Minix Score Manager] Invalid saved score: ", key)
+			return
+		row.last = int(row.get("last", 0))
+		row.best = int(row.get("best", row.last))
 	score_values = dict
 	score_loaded.emit()
 	print("[Minix Score Manager] Loaded scores from file.")
@@ -125,3 +137,141 @@ func _on_score_added(scr: int) -> void:
 func _on_godlike_added(godlikes: int) -> void:
 	if leaderboard_client:
 		leaderboard_client.track_godlikes(godlikes)
+
+
+## Only this scene's session talks to its UI. The native node can outlive both.
+class LeaderboardSession extends Node:
+	signal online_checked(online: bool)
+	signal records_loaded(ok: bool, code: int, payload: Dictionary)
+	signal submit_finished(ok: bool, code: int, body: String)
+
+	static var _timestamp_pattern := RegEx.create_from_string(
+		r"^([0-9]{4})-(0[1-9]|1[0-2])-([0-9]{2})T([01][0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9](\.[0-9]+)?Z?$"
+	)
+
+	var _client
+	var _pending := false
+	var _round_started := false
+	var version: int:
+		set(value): _client.version = value
+		get: return _client.version
+	var game: String:
+		set(value): _client.game = value
+		get: return _client.game
+
+	func _enter_tree() -> void:
+		_client = ClassDB.instantiate(&"LeaderboardClient")
+		_client.name = &"LeaderboardClient"
+		_client.process_mode = Node.PROCESS_MODE_ALWAYS
+		add_child(_client)
+		_client.online_checked.connect(online_checked.emit)
+		_client.records_loaded.connect(_on_records_loaded)
+		_client.submit_finished.connect(_on_submit_finished)
+
+	func _exit_tree() -> void:
+		_client.online_checked.disconnect(online_checked.emit)
+		_client.records_loaded.disconnect(_on_records_loaded)
+		_client.submit_finished.disconnect(_on_submit_finished)
+		if _pending:
+			# The native timer uses scaled time and can start after hashing.
+			# Only the native completion is a safe lifetime boundary.
+			_client.submit_finished.connect(_client.queue_free.unbind(3), CONNECT_ONE_SHOT)
+		else:
+			_client.queue_free()
+		_client = null
+		_pending = false
+		_round_started = false
+
+	func reset_integrity() -> void:
+		_client.reset_integrity()
+		_round_started = true
+
+	func track_score_added(amount: int) -> void:
+		_client.track_score_added(amount)
+
+	func track_godlikes(count: int) -> void:
+		_client.track_godlikes(count)
+
+	func track_time(seconds: int) -> void:
+		_client.track_time(seconds)
+
+	func check_online() -> void:
+		_park_client()
+		_client.check_online()
+
+	func fetch_records(page: int, limit: int, map_name: String) -> void:
+		_park_client()
+		_client.fetch_records(page, limit, map_name)
+
+	# Reparent before the first request. Leaving the tree mid-request would
+	# cancel HTTP, and by _exit_tree the parent can no longer remove children.
+	func _park_client() -> void:
+		if _client.get_parent() == self:
+			_client.reparent(get_tree().root)
+
+	func submit_record(score: int, godlikes: int, seconds: int, map_name: String, username: String) -> bool:
+		if _pending || !_round_started || !is_inside_tree():
+			return false
+		_park_client()
+		_pending = true
+		_client.submit_record(score, godlikes, seconds, map_name, username)
+		return true
+
+	func _on_submit_finished(ok, code, body) -> void:
+		if !_pending:
+			return
+		_pending = false
+		if ok is bool && _is_count(code) && body is String:
+			submit_finished.emit(ok, int(code), body)
+		else:
+			submit_finished.emit(false, 0, "")
+
+	func _on_records_loaded(ok, code, payload) -> void:
+		if _is_count(code) && code != 200:
+			records_loaded.emit(false, int(code), {})
+			return
+		if !_is_count(code) || !ok is bool || !ok || !payload is Dictionary:
+			records_loaded.emit(false, 0, {})
+			return
+		var pages = payload.get("totalPages", 0)
+		var rows = payload.get("records", [])
+		if !_is_count(pages) || pages > 2_147_483_647 || !rows is Array || rows.size() > 100:
+			records_loaded.emit(false, 0, {})
+			return
+		var records: Array[Dictionary] = []
+		for row in rows:
+			# Reject a malformed page as a unit so ranks never shift.
+			if !_valid_row(row):
+				records_loaded.emit(false, 0, {})
+				return
+			var record: Dictionary = row.duplicate()
+			for key in ["score", "godlikes", "time"]:
+				record[key] = int(row[key])
+			records.append(record)
+		records_loaded.emit(true, 200, {"totalPages": int(pages), "records": records})
+
+	static func _is_count(value) -> bool:
+		return Data.is_save_integer(value) && value >= 0
+
+	static func _valid_row(row) -> bool:
+		if !row is Dictionary || !row.get("user") is Dictionary:
+			return false
+		if !row.user.get("username") is String || !row.get("map") is String:
+			return false
+		for key in ["score", "godlikes", "time"]:
+			if !_is_count(row.get(key)):
+				return false
+		return _valid_timestamp(row.get("createdAt"))
+
+	static func _valid_timestamp(value) -> bool:
+		if !value is String:
+			return false
+		var date := _timestamp_pattern.search(value)
+		if !date:
+			return false
+		var year := date.get_string(1).to_int()
+		var month := date.get_string(2).to_int()
+		var day := date.get_string(3).to_int()
+		var leap := year % 4 == 0 && (year % 100 != 0 || year % 400 == 0)
+		var days := [31, 29 if leap else 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+		return day > 0 && day <= days[month - 1]
