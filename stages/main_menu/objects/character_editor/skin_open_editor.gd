@@ -20,6 +20,7 @@ func _ready() -> void:
 
 
 func _choicer_bg_show() -> void:
+	canvas_lay.show()
 	choicer_bg.color.a = 0
 	var tw = message_block_choicer.create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_SINE)
 	tw.tween_property(choicer_bg, "color:a", 0.5, 0.3)
@@ -28,6 +29,7 @@ func _choicer_bg_hide() -> void:
 	choicer_bg.color.a = 0.5
 	var tw = message_block_choicer.create_tween().set_ease(Tween.EASE_IN).set_trans(Tween.TRANS_SINE)
 	tw.tween_property(choicer_bg, "color:a", 0.0, 0.3)
+	tw.tween_callback(canvas_lay.hide)
 	_block_desc = false
 
 

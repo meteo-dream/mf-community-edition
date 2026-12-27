@@ -46,6 +46,6 @@ func collect() -> void:
 	queue_free()
 	
 	Audio.play_sound(pickup_powerup_sound, self, false, {pitch = sound_pitch})
-	player.starman(starman_duration)
-	player._starman_runout_played = false
+	# Keep the minigame soundtrack playing through consecutive pickups.
+	player.starman(starman_duration, null)
 	player._starman_faded = true

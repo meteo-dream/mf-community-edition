@@ -34,6 +34,10 @@ func _handle_select(mouse_input: bool = false) -> void:
 	
 	if 0 in Audio._music_channels && is_instance_valid(Audio._music_channels[0]):
 		Audio._music_channels[0].process_mode = Node.PROCESS_MODE_DISABLED
+	# MusicLoader requests scene-local music as soon as the room enters the tree.
+	Data.technical_values.main_menu_scene = Scenes.current_scene
+	Scenes.current_scene.process_mode = Node.PROCESS_MODE_DISABLED
+	Scenes.current_scene = room
 	skin_room.get_node("SVC/SV").add_child(room)
 	skin_room.visible = true
 	if _tw: _tw.kill()
@@ -44,11 +48,8 @@ func _handle_select(mouse_input: bool = false) -> void:
 	_tw.tween_property(skin_room.svc, "modulate:a", 1.0, 0.5).from(0.0)
 	
 	$"..".focused = false
-	Scenes.current_scene.process_mode = Node.PROCESS_MODE_DISABLED
-	Data.technical_values.main_menu_scene = Scenes.current_scene
 	Data.technical_values.temp_f4_key = SettingsManager.get_tweak("f4_keybind", false)
 	SettingsManager.set_tweak("f4_keybind", false)
-	Scenes.current_scene = room
 	#if !already_loaded:
 	#	Scenes._current_scene_buffer = buffer
 	Thunder._connect(Scenes.scene_changed, skin_room._on_scene_changed, CONNECT_DEFERRED)
