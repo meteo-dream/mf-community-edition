@@ -54,17 +54,18 @@ func _ready_achievements() -> void:
 		return
 	
 	(func():
+		if !is_inside_tree():
+			return
 		var pl = Thunder._current_player
 		var _i: int = 0
 		while !is_instance_valid(pl) && _i < 200:
-			if !is_inside_tree():
-				return
 			await get_tree().physics_frame
 			if !is_inside_tree():
 				return
+			pl = Thunder._current_player
 			_i += 1
-			if _i >= 199:
-				return
+		if !is_instance_valid(pl):
+			return
 		
 		var frog_failed: Callable = (func():
 			if !Data.values.get("frog_challenge", false):
@@ -85,7 +86,7 @@ func _ready_achievements() -> void:
 			ProfileManager.current_profile.data.died = true
 		)
 		if Data.values.get("frog_challenge", false):
-			if !Thunder._current_player.no_movement && Thunder._current_player.suit.name != &"frog":
+			if !pl.no_movement && pl.suit.name != &"frog":
 				frog_failed.call()
 			pl.suit_changed.connect(frog_failed.unbind(1))
 	).call_deferred()

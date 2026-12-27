@@ -30,16 +30,20 @@ func _ready() -> void:
 	Scenes.custom_scenes.MinecraftOutline = self
 	if !is_instance_valid(gui):
 		await get_tree().physics_frame
+		if !is_inside_tree():
+			return
 		gui = Scenes.custom_scenes.get("MinecraftGUI")
-		gui.evil_mode_activated.connect(func():
-			collision_mask = 2 + 16 + 64 + 4
-		)
-		gui.evil_mode_deactivated.connect(func():
-			collision_mask = 16 + 64
-		)
+	if !is_instance_valid(gui):
+		return
+	gui.evil_mode_activated.connect(func():
+		collision_mask = 2 + 16 + 64 + 4
+	)
+	gui.evil_mode_deactivated.connect(func():
+		collision_mask = 16 + 64
+	)
 
 func _physics_process(delta: float) -> void:
-	if !is_instance_valid(gui):
+	if !is_instance_valid(gui) || !is_instance_valid(Thunder._current_player):
 		return
 	
 	if !Thunder._current_player.completed:
@@ -192,15 +196,19 @@ func _draw() -> void:
 			#print(_polygons[i])
 			draw_polyline(_polygons[i], Color(0, 0, 0, 0.5), 4.0)
 
+func _can_break_target() -> bool:
+	match outline_type:
+		OutlineType.BODY:
+			return is_instance_valid(outlined) && !outlined.scene_file_path.is_empty()
+		OutlineType.UNKNOWN:
+			return is_instance_valid(outlined)
+		OutlineType.TILE_MAP_LAYER:
+			return is_instance_valid(outlined_tilemap) && outlined_tilemap_item != null
+	return false
+
 ## Breaking tiles (holding left mouse button)
 func breaking_process(delta: float) -> void:
-	var can_break: bool = outline_type > OutlineType.NONE
-	#if outlined:
-	#	print(outlined.scene_file_path)
-	if outline_type == OutlineType.BODY && !outlined.scene_file_path:
-		#print("Cannot braek!")
-		can_break = false
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) && can_break:
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) && _can_break_target():
 		breaking += delta
 	else:
 		breaking = 0
@@ -214,8 +222,7 @@ func breaking_process(delta: float) -> void:
 		block_break()
 
 func block_break() -> void:
-	if outline_type <= OutlineType.NONE: return
-	if outline_type == OutlineType.BODY && (!is_instance_valid(outlined) || !outlined.scene_file_path):
+	if !_can_break_target():
 		return
 	var drop = DROPPED_ITEM.instantiate()
 	var texture: Texture2D

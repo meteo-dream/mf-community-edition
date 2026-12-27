@@ -63,8 +63,16 @@ func _ready() -> void:
 	elif Data.technical_values.get("skip_update_check"):
 		return
 	
+	_request_update(url)
+
+
+func _request_update(base_url: String) -> void:
+	var err := http_request.request(base_url + api_str + "?gameName=" + game_key + "&version=" + str(version))
+	if err != OK:
+		print("[Update Check Error] ", error_string(err))
+		_checking_throw_error()
+		return
 	http_request.request_completed.connect(_on_http_get, CONNECT_ONE_SHOT)
-	http_request.request(url + api_str + "?gameName=" + game_key + "&version=" + str(version))
 
 
 func _on_http_get(result: int, response_code: int, headers: PackedStringArray, body: PackedByteArray) -> void:
@@ -77,8 +85,9 @@ func _on_http_get(result: int, response_code: int, headers: PackedStringArray, b
 	if result == HTTPRequest.RESULT_SUCCESS:
 		print(response_code)
 		var body_res = JSON.parse_string(body.get_string_from_utf8())
-		if body_res:
-			dict = body_res
+		if !(body_res is Dictionary):
+			return _checking_throw_error()
+		dict = body_res
 	else:
 		print("[Update Check Error] Result: ", _get_result_text(result), " Response Code: ", response_code)
 		if backup == 0:
@@ -88,7 +97,7 @@ func _on_http_get(result: int, response_code: int, headers: PackedStringArray, b
 			update_checking.text = "error!\nplease check your internet connection"
 		return
 	
-	if !dict || !dict is Dictionary:
+	if dict.is_empty():
 		return _checking_throw_error()
 	print(dict)
 	if dict.get("gameName", "") != game_key:
@@ -149,8 +158,7 @@ func _on_http_get(result: int, response_code: int, headers: PackedStringArray, b
 func _checking_throw_error(soft: bool = false) -> void:
 	if backup == 0:
 		backup = 1
-		http_request.request_completed.connect(_on_http_get, CONNECT_ONE_SHOT)
-		http_request.request(url_backup + api_str + "?gameName=" + game_key + "&version=" + str(version))
+		_request_update(url_backup)
 		return
 	if soft: return
 	if !is_in_main_menu: return
