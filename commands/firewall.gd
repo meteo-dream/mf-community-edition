@@ -1,7 +1,7 @@
 extends Command
 
-var GENERATOR = load("res://stages/extra/expert_mode/objects/bowserflame_generator.tscn")
 var GENERATOR_TRIGGER = load("res://stages/extra/expert_mode/objects/bowserflame_gen_trigger.tscn")
+var _trigger: Path2D
 
 static func register() -> Command:
 	return new().set_name("firewall").set_description("Make every level an Expert Bowser appearance") \
@@ -14,9 +14,19 @@ func execute(args:Array) -> Command.ExecuteResult:
 		return Command.ExecuteResult.new("Firewall! (Run this command again to disable)")
 	else:
 		Thunder._disconnect(Scenes.scene_ready, patch_level)
-		if Scenes.is_inside_tree():
-			for i in Scenes.get_tree().get_nodes_in_group(&"bowser_flame_gen"):
-				i.queue_free()
+		if is_instance_valid(_trigger):
+			# BowserTrigger reparents the level camera while scrolling.
+			var cam := Thunder._current_camera
+			var original_parent: Node = _trigger._cam_parent
+			if is_instance_valid(cam) && is_instance_valid(original_parent) && cam.get_parent() == _trigger.route_follower:
+				cam.reparent(original_parent)
+				cam.par = cam.get_parent()
+				cam.reset_physics_interpolation()
+				cam.force_update_scroll()
+			_trigger.set_physics_process(false)
+			_trigger.remove_from_group(&"bowser_flame_gen")
+			_trigger.queue_free()
+			_trigger = null
 		return Command.ExecuteResult.new("Success, OFF")
 		
 
@@ -29,7 +39,6 @@ func patch_level() -> void:
 	if "save_game_room" in scene_path || "main_menu" in scene_path:
 		return
 	
-	var generator = GENERATOR.instantiate()
-	var generator_trigger = GENERATOR_TRIGGER.instantiate()
-	Scenes.current_scene.add_child(generator)
-	Scenes.current_scene.add_child(generator_trigger)
+	# The trigger already owns a generator connected to bowser_triggered.
+	_trigger = GENERATOR_TRIGGER.instantiate()
+	Scenes.current_scene.add_child(_trigger)

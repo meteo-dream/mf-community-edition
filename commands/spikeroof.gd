@@ -1,6 +1,7 @@
 extends Command
 
 var SPIKEROOF = load("res://stages/extra/hardcore_2/objects/spike_roof.tscn")
+var _roof: Parallax2D
 const SCENE_PATHS_1: Array[StringName] = [
 	&"level_1-3",
 	&"level_8-4_boss",
@@ -158,9 +159,9 @@ func execute(args:Array) -> Command.ExecuteResult:
 		return Command.ExecuteResult.new("Heavy skies... (Run this command again to disable)")
 	else:
 		Thunder._disconnect(Scenes.scene_ready, patch_level)
-		if Scenes.is_inside_tree():
-			for i in Scenes.get_tree().get_nodes_in_group(&"spikeroof"):
-				i.queue_free()
+		if is_instance_valid(_roof):
+			_roof.queue_free()
+			_roof = null
 		return Command.ExecuteResult.new("Success, OFF")
 		
 
@@ -176,6 +177,7 @@ func patch_level() -> void:
 		return
 	
 	var spawner: Parallax2D = SPIKEROOF.instantiate()
+	_roof = spawner
 	var spike_ceiling: VBoxContainer = spawner.get_child(0)
 	_disable_spike_hazard(spike_ceiling)
 	spike_ceiling.activated_area = Rect2(-65536, -65536, 131072, 131072)
@@ -192,10 +194,6 @@ func patch_level() -> void:
 		spike_ceiling.position.x += 160
 		spike_ceiling.bottom_line_position += 160 - 32
 		left_spike_wall.bottom_line_position += 32
-		var layer_2: TileMapLayer = Scenes.current_scene.get_node_or_null("Layer2") as TileMapLayer
-		if layer_2:
-			layer_2.erase_cell(Vector2i(1, 107))
-			layer_2.erase_cell(Vector2i(2, 107))
 	
 	if SCENE_PATHS_8.any(_is_in_scene_path.bind(scene_path)):
 		var left_spike_wall = _set_side_spikes(spawner, spike_ceiling)
@@ -204,10 +202,6 @@ func patch_level() -> void:
 		spike_ceiling.position.x = 576
 		spike_ceiling.bottom_line_position += 160 - 32
 		left_spike_wall.bottom_line_position += 32
-		var layer_2: TileMapLayer = Scenes.current_scene.get_node_or_null("Layer2") as TileMapLayer
-		if layer_2:
-			layer_2.erase_cell(Vector2i(1, 107))
-			layer_2.erase_cell(Vector2i(2, 107))
 			
 	if SCENE_PATHS_9.any(_is_in_scene_path.bind(scene_path)):
 		var left_spike_wall = _set_side_spikes(spawner, spike_ceiling)
@@ -215,10 +209,6 @@ func patch_level() -> void:
 		spike_ceiling.position.x = 496
 		spike_ceiling.bottom_line_position += 160 - 32
 		left_spike_wall.bottom_line_position -= 64
-		var layer_2: TileMapLayer = Scenes.current_scene.get_node_or_null("Layer2") as TileMapLayer
-		if layer_2:
-			layer_2.erase_cell(Vector2i(1, 107))
-			layer_2.erase_cell(Vector2i(2, 107))
 			
 	if SCENE_PATHS_6.any(_is_in_scene_path.bind(scene_path)):
 		spike_ceiling.rotation_degrees = 180
@@ -255,7 +245,7 @@ func patch_level() -> void:
 			spike_ceiling.activated_area = Rect2(0.0, -1280.0, 14200.0, 20000.0)
 			var tilem := Scenes.current_scene.get_node_or_null(^"Layer0") as TileMapLayer
 			if tilem:
-				tilem.set_cell(Vector2i(283, 8), 7, Vector2i.ZERO, 3)
+				_patch_cell(tilem, Vector2i(283, 8), 7, Vector2i.ZERO, 3)
 		"expert_level_3-2":
 			spike_ceiling.room_stops[Rect2(0, -512, 640, 480)] = 288.0
 		"level_6-2", "expert_level_6-2":
@@ -278,13 +268,41 @@ func _is_in_scene_path(path: StringName, scene_path: String) -> bool:
 	return path in scene_path
 
 
+func _patch_cell(
+	layer: TileMapLayer, cell: Vector2i, source: int = -1,
+	atlas: Vector2i = Vector2i(-1, -1), alternative: int = -1
+) -> void:
+	var old_source := layer.get_cell_source_id(cell)
+	var old_atlas := layer.get_cell_atlas_coords(cell)
+	var old_alternative := layer.get_cell_alternative_tile(cell)
+	if old_source == source && old_atlas == atlas && old_alternative == alternative:
+		return
+
+	layer.set_cell(cell, source, atlas, alternative)
+	_roof.tree_exiting.connect(func() -> void:
+		# Keep any tile the level has since placed here.
+		if !is_instance_valid(layer) || layer.get_cell_source_id(cell) != source:
+			return
+		if layer.get_cell_atlas_coords(cell) == atlas && layer.get_cell_alternative_tile(cell) == alternative:
+			layer.set_cell(cell, old_source, old_atlas, old_alternative)
+	, CONNECT_ONE_SHOT)
+
+
 func _set_side_spikes(spawner: Parallax2D, spike_ceiling: VBoxContainer) -> VBoxContainer:
+	var layer := Scenes.current_scene.get_node_or_null(^"Layer2") as TileMapLayer
+	if layer:
+		_patch_cell(layer, Vector2i(1, 107))
+		_patch_cell(layer, Vector2i(2, 107))
+
 	spawner.repeat_size.x = 0
 	spike_ceiling.rotation_degrees = 90
 	spike_ceiling.position = Vector2(496, -48)
 	spike_ceiling.bottom_line_position = 384
 	
-	var left_spike_wall: VBoxContainer = spike_ceiling.duplicate()
+	# Reinstantiating the nested scene during duplication loses Spike/Area2D.
+	var left_spike_wall: VBoxContainer = spike_ceiling.duplicate(
+		Node.DUPLICATE_SIGNALS | Node.DUPLICATE_GROUPS | Node.DUPLICATE_SCRIPTS
+	)
 	left_spike_wall.rotation_degrees = -90
 	left_spike_wall.position = Vector2(-496, -48)
 	left_spike_wall.bottom_line_position = 256

@@ -2,6 +2,7 @@ extends Command
 
 var WIND_NODE = load("res://stages/extra/expert_mode/objects/world4_3wind.tscn")
 var WIND_FX_NODE = load("res://stages/extra/expert_mode/objects/world4_3wind_fx.tscn")
+var _wind: Node
 
 static func register() -> Command:
 	return new().set_name("windyday").set_description("Make every level windy")
@@ -13,9 +14,9 @@ func execute(args:Array) -> Command.ExecuteResult:
 		return Command.ExecuteResult.new("Windy Day! (Run this command again to disable)")
 	else:
 		Thunder._disconnect(Scenes.scene_ready, patch_level)
-		if Scenes.is_inside_tree():
-			for i in Scenes.get_tree().get_nodes_in_group(&"the_wind"):
-				i.queue_free()
+		if is_instance_valid(_wind):
+			_wind.queue_free()
+			_wind = null
 		return Command.ExecuteResult.new("Fan is off!")
 		
 
@@ -24,8 +25,8 @@ func patch_level() -> void:
 		return
 	if Scenes.get_tree().get_node_count_in_group(&"the_wind") > 0:
 		return
-	var spawner = WIND_NODE.instantiate()
-	var spawner2 = WIND_FX_NODE.instantiate()
-	#var scene_path: String = Scenes.current_scene.scene_file_path
-	Scenes.current_scene.add_child(spawner)
-	Scenes.current_scene.add_child(spawner2)
+	# The wind script expects its sibling to be named CanvasLayer.
+	_wind = Node.new()
+	_wind.add_child(WIND_FX_NODE.instantiate())
+	_wind.add_child(WIND_NODE.instantiate())
+	Scenes.current_scene.add_child(_wind)

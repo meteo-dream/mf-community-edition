@@ -13,8 +13,10 @@ func execute(args:Array) -> Command.ExecuteResult:
 		return Command.ExecuteResult.new("Success, ON. Press both Up and Tab to open the item shop.")
 	else:
 		Thunder._disconnect(Scenes.scene_ready, patch_level)
-		if Scenes.is_inside_tree() && is_instance_valid(antiafk_ref):
+		if is_instance_valid(antiafk_ref):
+			antiafk_ref.return_to_game()
 			antiafk_ref.queue_free()
+			antiafk_ref = null
 		return Command.ExecuteResult.new("Success, OFF.")
 		
 
