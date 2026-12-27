@@ -10,7 +10,6 @@
 [ext_resource type="PackedScene" uid="uid://1do11cr84k7y" path="res://engine/objects/players/player.tscn" id="5_lw5oq"]
 [ext_resource type="PackedScene" uid="uid://cat0b6208nfnh" path="res://components/secrets_manager/secret_unlocker.tscn" id="6_8b0sv"]
 [ext_resource type="PackedScene" uid="uid://yqftjpfskche" path="res://engine/components/cam_area/cam_area.tscn" id="8_7cvf6"]
-[ext_resource type="Script" uid="uid://dkthq2ycyrv01" path="res://stages/extra/expert_mode/scripts/world_8_music_loop.gd" id="8_41y1a"]
 [ext_resource type="AudioStream" uid="uid://cusrgc7jqf7qy" path="res://music/extra/expert_mode/short-die.ogg" id="9_26qhm"]
 [ext_resource type="Script" uid="uid://7byhkvlnfxa" path="res://components/secrets_manager/unlock_multiple.gd" id="9_eolmk"]
 [ext_resource type="PackedScene" uid="uid://ugxjxrdao5el" path="res://engine/components/hud/hud.tscn" id="11_ayg6p"]
@@ -381,6 +380,7 @@ boss_music_start_from_sec = Array[float]([0.0])
 music = Array[Resource]([ExtResource("5_7cvf6")])
 stop_all_music_on_start = false
 play_globally = 1
+use_default_death_on_game_over = true
 volume_db = Array[float]([-1.0])
 
 [node name="AntiafkExpertMode" parent="MusicLoader" unique_id=677674218 instance=ExtResource("5_813wo")]
@@ -413,9 +413,6 @@ death_music_override = ExtResource("9_26qhm")
 death_wait_time = 0.0
 death_check_for_lives = false
 death_stop_music = false
-
-[node name="Node" type="Node" parent="Player" unique_id=633796495]
-script = ExtResource("8_41y1a")
 
 [node name="PlayerCamera2D" type="Camera2D" parent="." unique_id=588462924]
 editor_draw_screen = false

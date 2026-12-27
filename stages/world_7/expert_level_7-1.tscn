@@ -15,7 +15,6 @@
 [ext_resource type="PackedScene" uid="uid://yqftjpfskche" path="res://engine/components/cam_area/cam_area.tscn" id="8_fk72r"]
 [ext_resource type="AudioStream" uid="uid://cusrgc7jqf7qy" path="res://music/extra/expert_mode/short-die.ogg" id="8_hvcl1"]
 [ext_resource type="TileSet" uid="uid://dtvs1rult8kbe" path="res://tilesets/overworld_green/overworld_green.tres" id="9_jbged"]
-[ext_resource type="Script" uid="uid://dkthq2ycyrv01" path="res://stages/extra/expert_mode/scripts/world_8_music_loop.gd" id="9_nt8to"]
 [ext_resource type="PackedScene" uid="uid://dtoxnauwt3bnt" path="res://engine/components/enemy_rng_set_seed/enemy_rng_set_seed.tscn" id="9_xbtsk"]
 [ext_resource type="PackedScene" uid="uid://ugxjxrdao5el" path="res://engine/components/hud/hud.tscn" id="10_fk7ol"]
 [ext_resource type="FontFile" uid="uid://b1pi0t5byork2" path="res://engine/components/hud/hud_font.fnt" id="11_i6lc5"]
@@ -178,6 +177,7 @@ jump_to_scene = "uid://bwo0bl46a73w8"
 script = ExtResource("3_s0htn")
 music = Array[Resource]([ExtResource("3_uc7y0")])
 play_globally = 1
+use_default_death_on_game_over = true
 volume_db = Array[float]([-2.4])
 start_from_sec = Array[float]([0.0])
 
@@ -188,9 +188,6 @@ position = Vector2(144, 400)
 death_music_override = ExtResource("8_hvcl1")
 death_wait_time = 0.0
 death_stop_music = false
-
-[node name="Node" type="Node" parent="Mario" unique_id=2078724495]
-script = ExtResource("9_nt8to")
 
 [node name="EnemyRngSetSeed" parent="." unique_id=271742547 instance=ExtResource("9_xbtsk")]
 

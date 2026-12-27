@@ -190,6 +190,10 @@ func _bgm_tweak(which: int) -> bool:
 	return false
 
 
+func _music_tracks() -> Array[Resource]:
+	return current_music
+
+
 func _change_music(ind: int, ch_id: int) -> void:
 	if current_music.size() <= ind: return
 	var options = [

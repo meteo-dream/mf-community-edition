@@ -11,7 +11,6 @@
 [ext_resource type="Script" uid="uid://xa87t7rc25gj" path="res://objects/player_camera_custom/player_camera_custom.gd" id="7_n3euw"]
 [ext_resource type="PackedScene" uid="uid://0s1sj8ke5lyv" path="res://engine/objects/platform/platform_path_tank_floor.tscn" id="8_jv4nu"]
 [ext_resource type="PackedScene" uid="uid://byc6nhxi3as3a" path="res://objects/burning_surface_modifier/burning_surface.tscn" id="9_cjelg"]
-[ext_resource type="Script" uid="uid://dkthq2ycyrv01" path="res://stages/extra/expert_mode/scripts/world_8_music_loop.gd" id="9_cjsdv"]
 [ext_resource type="PackedScene" uid="uid://yqftjpfskche" path="res://engine/components/cam_area/cam_area.tscn" id="9_w30pj"]
 [ext_resource type="PackedScene" uid="uid://dtfxrtsyih4dm" path="res://objects/burning_surface_modifier/burning_surface_modifier.tscn" id="10_yjxps"]
 [ext_resource type="PackedScene" uid="uid://ugxjxrdao5el" path="res://engine/components/hud/hud.tscn" id="11_gaubj"]
@@ -183,6 +182,7 @@ metadata/_edit_lock_ = true
 script = ExtResource("3_e3wc5")
 music = Array[Resource]([ExtResource("4_jby1g")])
 play_globally = 1
+use_default_death_on_game_over = true
 volume_db = Array[float]([2.0])
 
 [node name="AntiafkExpertMode" parent="MusicLoader" unique_id=2113773165 instance=ExtResource("5_qhwki")]
@@ -193,9 +193,6 @@ position = Vector2(192, 400)
 death_music_override = ExtResource("6_ws6nv")
 death_wait_time = 0.6
 death_stop_music = false
-
-[node name="Node" type="Node" parent="Mario" unique_id=551616760]
-script = ExtResource("9_cjsdv")
 
 [node name="BurningSurface" parent="Mario" unique_id=362422848 instance=ExtResource("9_cjelg")]
 

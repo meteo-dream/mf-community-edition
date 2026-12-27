@@ -9,8 +9,6 @@ var _saved_onetime_blocks: bool = true
 var _forced_onetime_blocks: bool = false
 var _hit_scene: String = ""
 var _hit_ids: PackedStringArray = []
-var _ow_zero_lives: bool = false
-var _ow_old_death_stop_music: bool = true
 var _game_over_handling: bool = false
 var _scene_reloading: bool = false
 var death_quit_audio: AudioStreamPlayer
@@ -71,22 +69,6 @@ func _on_close_game() -> void:
 	_save_master_challenge_suspended(false)
 
 
-func _physics_process(_delta: float) -> void:
-	if !is_active() || !_is_otherworld():
-		return
-	var pl: Player = Thunder._current_player
-	if !pl:
-		return
-	if Data.values.lives == 0 && pl.death_check_for_lives:
-		if !_ow_zero_lives:
-			_ow_zero_lives = true
-			_ow_old_death_stop_music = pl.death_stop_music
-			pl.death_stop_music = true
-	elif _ow_zero_lives && Data.values.lives > 0:
-		_ow_zero_lives = false
-		pl.death_stop_music = _ow_old_death_stop_music
-
-
 func _on_scene_reloaded() -> void:
 	_scene_reloading = true
 
@@ -115,7 +97,6 @@ func _on_scene_ready() -> void:
 	
 	if !is_active():
 		_forced_onetime_blocks = false
-		_ow_zero_lives = false
 		return
 	if _forced_onetime_blocks:
 		if !_is_save_or_menu():
@@ -183,17 +164,16 @@ func _apply_game_over_data_reset() -> void:
 
 
 func _apply_otherworld_lives() -> void:
-	_ow_zero_lives = false
 	if !_is_otherworld():
 		return
 	var pl: Player = Thunder._current_player
 	if !pl:
 		return
 	pl.death_check_for_lives = true
-	if Data.values.lives == 0:
-		_ow_zero_lives = true
-		_ow_old_death_stop_music = pl.death_stop_music
-		pl.death_stop_music = true
+	pl.dying.connect(func(game_over: bool):
+		if game_over:
+			pl.death_stop_music = true
+	)
 
 
 func _is_otherworld() -> bool:

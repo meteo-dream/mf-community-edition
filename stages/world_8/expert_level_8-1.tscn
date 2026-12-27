@@ -8,7 +8,6 @@
 [ext_resource type="PackedScene" uid="uid://5pmwnbbklcjj" path="res://engine/objects/enemies/spikes/spike.tscn" id="4_ukhxr"]
 [ext_resource type="AudioStream" uid="uid://cusrgc7jqf7qy" path="res://music/extra/expert_mode/short-die.ogg" id="5_qrabw"]
 [ext_resource type="PackedScene" uid="uid://bcgt87mbq40gx" path="res://engine/objects/enemies/thwomp/thwomp.tscn" id="5_yd7ni"]
-[ext_resource type="Script" uid="uid://dkthq2ycyrv01" path="res://stages/extra/expert_mode/scripts/world_8_music_loop.gd" id="6_6rd5k"]
 [ext_resource type="TileSet" uid="uid://co4kwf1fb2y5i" path="res://tilesets/castle/castle_tileset.tres" id="6_36as8"]
 [ext_resource type="PackedScene" uid="uid://boprmwc4aw1lr" path="res://engine/objects/bumping_blocks/question_block/templates/gray/Gray Coin Question Block.tscn" id="6_316o6"]
 [ext_resource type="PackedScene" uid="uid://1do11cr84k7y" path="res://engine/objects/players/player.tscn" id="6_a1eiu"]
@@ -214,6 +213,7 @@ jump_to_scene = "res://stages/world_8/expert_map_8.tscn"
 script = ExtResource("3_m8xvw")
 music = Array[Resource]([ExtResource("2_0k2f3")])
 play_globally = 1
+use_default_death_on_game_over = true
 volume_db = Array[float]([-2.5])
 
 [node name="AntiafkExpertMode" parent="MusicLoader" unique_id=2112310334 instance=ExtResource("4_3q0am")]
@@ -223,9 +223,6 @@ position = Vector2(47, 272)
 death_music_override = ExtResource("5_qrabw")
 death_wait_time = 0.0
 death_stop_music = false
-
-[node name="Node" type="Node" parent="Mario" unique_id=1939435470]
-script = ExtResource("6_6rd5k")
 
 [node name="PlayerCamera2D" type="Camera2D" parent="." unique_id=1773043938]
 editor_draw_screen = false
