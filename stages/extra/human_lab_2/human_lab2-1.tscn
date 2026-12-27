@@ -15,7 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://bfabbhnayg70e" path="res://gfx/fancy_graphics/bighillorange.png" id="12_t5kgw"]
 [ext_resource type="Shader" uid="uid://erh4rhsoly5d" path="res://engine/objects/bumping_blocks/switch_block/shaders/hsv.gdshader" id="13_543im"]
 [ext_resource type="Texture2D" uid="uid://6bwpp568bmq0" path="res://gfx/fancy_graphics/giant_clouds.png" id="14_l28qh"]
-[ext_resource type="Material" uid="uid://ohvgu5sfm2qa" path="res://tilesets/overworld_red/red_hsvshift.material" id="14_nnlco"]
+[ext_resource type="Material" path="res://tilesets/overworld_red/red_hsvshift.material" id="14_nnlco"]
 [ext_resource type="Texture2D" uid="uid://0atqoof1v43b" path="res://gfx/fancy_graphics/746.png" id="15_uosrp"]
 [ext_resource type="Texture2D" uid="uid://b05pg40drmew" path="res://engine/objects/signs/sign.png" id="16_noai0"]
 [ext_resource type="FontFile" uid="uid://dod5x6pna7fub" path="res://engine/fonts/comix_heavy.ttf" id="17_4rb5l"]

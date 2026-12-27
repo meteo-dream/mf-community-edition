@@ -20,7 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://c5h3dhh5fouiw" path="res://objects/human_lab_2/zorro/knife.tscn" id="16_0c7xe"]
 [ext_resource type="AudioStream" uid="uid://bvkwoauc0kwn7" path="res://objects/human_lab_2/zorro/sfx/zorro_throw.wav" id="16_h4buv"]
 [ext_resource type="Script" uid="uid://bm81fg3h4j8sj" path="res://engine/scripts/resources/instance_node2d/instance_node2d.gd" id="17_1bc52"]
-[ext_resource type="Script" uid="uid://dk2n8q4hx7m0p" path="res://objects/human_lab_2/zorro/zorro_attack_dash.gd" id="18_zrdsh"]
+[ext_resource type="Script" uid="uid://dk2n8q4hx7mzp" path="res://objects/human_lab_2/zorro/zorro_attack_dash.gd" id="18_zrdsh"]
 
 [sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_0c7xe"]
 stream_count = 2
