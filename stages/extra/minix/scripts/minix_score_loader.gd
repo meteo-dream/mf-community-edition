@@ -14,6 +14,7 @@ var default_score_values: Dictionary = {
 	}
 }
 var score_values: Dictionary = default_score_values.duplicate(true)
+var _save_blocked := false
 
 @onready var node_2d: Node2D = $"../START/Node2D"
 var leaderboard_client: LeaderboardSession
@@ -59,16 +60,17 @@ func load_score() -> void:
 		return
 
 	var data: String = FileAccess.get_file_as_string(path)
-	var dict = JSON.parse_string(data)
+	var json := JSON.new()
+	var dict = json.data if json.parse(data) == OK else null
 
-	if dict == null:
-		OS.alert("Failed to load saved score_values " + name, "Can't load save file!")
-		return
-	if !(dict is Dictionary) || !(dict.get("settings", {}) is Dictionary):
-		printerr("[Minix Score Manager] Invalid saved scores.")
+	_save_blocked = !(dict is Dictionary)
+	if _save_blocked:
+		printerr("[Minix Score Manager] Invalid saved scores. Keeping the original file.")
+		if dict == null && DisplayServer.get_name() != "headless":
+			OS.alert("Failed to load saved score_values " + name, "Can't load save file!")
 		return
 
-	if !"settings" in dict:
+	if !(dict.get("settings") is Dictionary):
 		dict.settings = score_values.settings.duplicate(false)
 	else:
 		for key in score_values.settings.keys():
@@ -80,11 +82,12 @@ func load_score() -> void:
 		if !key.begins_with("minix_") && key != "_default":
 			continue
 		var row = dict[key]
-		if !(row is Dictionary) || !Data.is_save_integer(row.get("best", 0)) || !Data.is_save_integer(row.get("last", 0)):
+		if !(row is Dictionary):
 			printerr("[Minix Score Manager] Invalid saved score: ", key)
-			return
-		row.last = int(row.get("last", 0))
-		row.best = int(row.get("best", row.last))
+			dict[key] = default_score_values._default.duplicate()
+			continue
+		row.last = int(row.last) if Data.is_save_integer(row.get("last")) else 0
+		row.best = int(row.best) if Data.is_save_integer(row.get("best")) else row.last
 	score_values = dict
 	score_loaded.emit()
 	print("[Minix Score Manager] Loaded scores from file.")
@@ -98,18 +101,25 @@ func save_score(score: int, key: String) -> void:
 		score_values[key].best = score
 	score_values[key].last = score
 
-	var data = JSON.stringify(score_values)
-	var file: FileAccess = FileAccess.open(score_path, FileAccess.WRITE)
-	file.store_string(data)
-	file.close()
-	score_saved.emit()
+	if _write_scores():
+		score_saved.emit()
 
 
 func save_settings() -> void:
+	_write_scores()
+
+
+func _write_scores() -> bool:
+	if _save_blocked:
+		return false
 	var data = JSON.stringify(score_values)
 	var file: FileAccess = FileAccess.open(score_path, FileAccess.WRITE)
+	if !file:
+		printerr("[Minix Score Manager] Failed to open saved scores for writing.")
+		return false
 	file.store_string(data)
 	file.close()
+	return true
 
 
 func _on_score_loaded() -> void:
@@ -208,6 +218,9 @@ class LeaderboardSession extends Node:
 	func _park_client() -> void:
 		if _client.get_parent() == self:
 			_client.reparent(get_tree().root)
+
+	func is_submit_pending() -> bool:
+		return _pending
 
 	func submit_record(score: int, godlikes: int, seconds: int, map_name: String, username: String) -> bool:
 		if _pending || !_round_started || !is_inside_tree():

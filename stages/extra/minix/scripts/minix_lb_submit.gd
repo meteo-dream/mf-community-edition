@@ -17,7 +17,8 @@ const SUBMITTED = preload("res://stages/extra/minix/sfx/submitted.wav")
 const SUBMIT_TIMEOUT := 15.0
 
 var is_enabled: bool = true
-var submitting := false
+var submitting: bool:
+	get: return is_instance_valid(lb_client) && lb_client.is_submit_pending()
 var _submit_timer: Timer
 var has_errored: bool = false
 var dufhdiufsfdoi: bool
@@ -31,7 +32,7 @@ func _ready() -> void:
 		_submit_timer.one_shot = true
 		_submit_timer.process_mode = Node.PROCESS_MODE_ALWAYS
 		_submit_timer.ignore_time_scale = true
-		_submit_timer.timeout.connect(_on_submit_finished.bind(false, 0, ""))
+		_submit_timer.timeout.connect(_on_submit_timeout)
 		add_child(_submit_timer)
 	else:
 		is_enabled = false
@@ -41,8 +42,6 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	if submitting:
 		_submit_timer.stop()
-		submitting = false
-		is_enabled = true
 		please_type.visible = false
 
 
@@ -114,7 +113,6 @@ func try_submitting_record() -> void:
 	var godlikes: int = int(Data.values.get("godlikes", 0))
 	var time_sec: int = int(Data.values.get("lasted", 0))
 
-	submitting = true
 	is_enabled = false
 	line_edit.text = ""
 	enter_to_preview.visible = false
@@ -126,16 +124,19 @@ func try_submitting_record() -> void:
 
 	lb_client.version = ProjectSettings.get_setting("application/thunder_settings/version", 0)
 	lb_client.game = "MINIX"
-	# A UI timeout must never release the native client or start a second request.
 	_submit_timer.start(SUBMIT_TIMEOUT)
 	if !lb_client.submit_record(score, godlikes, time_sec, map_name, username):
 		_on_submit_finished(false, 0, "")
 
 
+func _on_submit_timeout() -> void:
+	if submitting:
+		loading.text = "still waiting for the server..."
+
+
 func _on_submit_finished(ok: bool, response_code: int, _body: String) -> void:
-	if !submitting || !is_inside_tree():
+	if !is_inside_tree():
 		return
-	submitting = false
 	_submit_timer.stop()
 
 	dufhdiufsfdoi = true
