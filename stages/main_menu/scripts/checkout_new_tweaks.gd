@@ -1,6 +1,6 @@
 extends Node2D
 
-const CURRENT_TWEAKS_VERSION: int = 1
+const CURRENT_TWEAKS_VERSION: int = 2
 
 @onready var checkout: Sprite2D = $Checkout
 @onready var tweaks_sel: MenuSelection = $"../../Menu/MainMenuControls/Tweaks"
