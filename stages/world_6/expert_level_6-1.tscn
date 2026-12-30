@@ -663,7 +663,7 @@ pivot_offset = Vector2(16, 16)
 texture = ExtResource("17_p4it2")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Path2D/PathFollow2D/Block" unique_id=1818110281]
-tile_map_data = PackedByteArray("AAAAAAQAAAABAAMAAAABAAMAAAADAAAAAAD+/wMAAAADAAAAAAD//wQAAAABAAMAAAD+/wQAAAAHAAMAAAABAAQAAAAIAAMAAAA=")
+tile_map_data = PackedByteArray("AAAAAAQAAAABAAMAAAABAAMAAAADAAAAAAD+/wMAAAADAAAAAAD//wQAAAABAAMAAAD+/wQAAAAGAAQAAAABAAQAAAAIAAQAAAA=")
 tile_set = ExtResource("19_2nrfk")
 use_kinematic_bodies = true
 
@@ -713,7 +713,7 @@ pivot_offset = Vector2(16, 16)
 texture = ExtResource("17_p4it2")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="Path2D/PathFollow2D2/Block" unique_id=1681875091]
-tile_map_data = PackedByteArray("AAAAAAQAAAABAAMAAAABAAMAAAADAAAAAAD+/wMAAAADAAAAAAD//wQAAAABAAMAAAD+/wQAAAAHAAMAAAABAAQAAAAIAAMAAAA=")
+tile_map_data = PackedByteArray("AAAAAAQAAAABAAMAAAABAAMAAAADAAAAAAD+/wMAAAADAAAAAAD//wQAAAABAAMAAAD+/wQAAAAGAAQAAAABAAQAAAAIAAQAAAA=")
 tile_set = ExtResource("19_2nrfk")
 use_kinematic_bodies = true
 
