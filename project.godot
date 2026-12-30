@@ -115,6 +115,7 @@ KevinGlobal="*res://components/kevin_mode/kevin_global.gd"
 Loludied="*res://components/loludied/loludied.tscn"
 SecretsManager="*res://components/secrets_manager/SecretsManager.tscn"
 MasterChallenge="*res://components/master_challenge/master_challenge.gd"
+RNGManipulation="*res://components/utils/rng_manipulation.gd"
 
 [debug]
 
