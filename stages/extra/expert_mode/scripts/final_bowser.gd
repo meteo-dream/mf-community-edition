@@ -12,6 +12,7 @@ var second_phase: bool
 @onready var static_body_2d_4: StaticBody2D = $"../TileMapLayer/StaticBody2D4"
 @onready var thwomp: CharacterBody2D = $"../Thwomp"
 @onready var thwomp2: CharacterBody2D = $"../Thwomp2"
+@onready var lava_bowser: Node2D = $"../LavaBowser/LavaBowser"
 
 func _ready() -> void:
 	if instakill_from_lava:
@@ -34,31 +35,42 @@ func _ready() -> void:
 	
 	Thunder._connect(health_changed, _on_health_changed)
 
+
+func die(corpse_intro: bool = true) -> void:
+	if is_queued_for_deletion(): return
+
+	Scenes.current_scene.enable_restart_in_pause = false
+	if is_instance_valid(player):
+		# Protect Mario until the scene changes without flashing or locking input early.
+		player.stop_flashing()
+		player.timer_invincible.start()
+		player.timer_invincible.paused = true
+
+	if is_instance_valid(lava_bowser):
+		lava_bowser.stop_waves()
+	get_tree().call_group_flags(SceneTree.GROUP_CALL_DEFERRED, &"end_level_sequence", &"_on_level_end")
+
+	for block in [thwomp, thwomp2]:
+		if !is_instance_valid(block): continue
+		block.trigger_area.size.y = 1
+		block._origin = Vector2(block.global_position.x, -80)
+		block._stunspot = block.global_position
+		block._step = 3
+
+	var platf: Node2D = get_node_or_null("../AmazingPlatf")
+	if is_instance_valid(platf) && platf.position.y < 500:
+		var tw: Tween = platf.create_tween()
+		tw.tween_property(platf, "modulate:a", 0.0, 0.8)
+		tw.tween_callback(func():
+			platf.get_node("Body1").set_deferred(&"collision_layer", 0)
+			platf.get_node("Body2").set_deferred(&"collision_layer", 0)
+		)
+
+	super(corpse_intro)
+
+
 func _on_health_changed(to: int) -> void:
-	if to > 10:
-		return
-	if to == 0:
-		if is_instance_valid(thwomp):
-			thwomp.trigger_area.size.y = 1
-			thwomp._origin = Vector2(96, -80)
-			thwomp._stunspot = thwomp.global_position
-			thwomp._step = 3
-		if is_instance_valid(thwomp2):
-			thwomp2.trigger_area.size.y = 1
-			thwomp2._origin = Vector2(544, -80)
-			thwomp2._stunspot = thwomp2.global_position
-			thwomp2._step = 3
-		var platf: Node2D = get_node_or_null("../AmazingPlatf")
-		if is_instance_valid(platf):
-			if platf.position.y < 500:
-				var tw: Tween = platf.create_tween()
-				tw.tween_property(platf, "modulate:a", 0.0, 0.8)
-				tw.tween_callback(func():
-					platf.get_node("Body1").set_deferred(&"collision_layer", 0)
-					platf.get_node("Body2").set_deferred(&"collision_layer", 0)
-				)
-	
-	if second_phase: return
+	if to <= 0 || to > 10 || second_phase: return
 	second_phase = true
 	if !is_instance_valid(thwomp) || !is_instance_valid(thwomp2):
 		return

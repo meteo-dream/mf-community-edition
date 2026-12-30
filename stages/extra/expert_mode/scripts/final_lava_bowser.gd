@@ -9,7 +9,18 @@ func _ready() -> void:
 	lava_velocity.fill(0.0)
 	phases.fill(0.0)
 
+
+func stop_waves() -> void:
+	set_physics_process(false)
+	lava_velocity.fill(0.0)
+	var tween := create_tween().set_parallel().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	for lava in lava_objects:
+		tween.tween_property(lava, "position:y", 0.0, 0.5)
+
+
 func _set_lava_velocities(i: int) -> void: # 14
+	if !is_physics_processing(): return
 	var vel := 20.0
 	phases[i] = 0
 	lava_velocity[i] = vel
@@ -17,6 +28,7 @@ func _set_lava_velocities(i: int) -> void: # 14
 	var ri: int = i + 1 # 15
 	while vel > 0:
 		await get_tree().create_timer(0.1, false).timeout
+		if !is_physics_processing(): return
 		if li >= 0:
 			phases[li] = 0
 			lava_velocity[li] = vel
@@ -34,6 +46,7 @@ func lava_attack(vel: float = 192) -> void:
 	var range_0 := range(lava_objects.size() - 1, -1, -1)
 	var range_1 := range(lava_objects.size())
 	for i in range_0 if rng else range_1:
+		if !is_physics_processing(): return
 		phases[i] = 0
 		lava_velocity[i] = vel
 		await get_tree().create_timer(0.15, false).timeout
