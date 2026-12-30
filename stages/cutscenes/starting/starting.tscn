@@ -665,6 +665,7 @@ loop = false
 script = ExtResource("10_kxwd7")
 
 [node name="Camera2D" type="Camera2D" parent="Path2D/PathFollow2D" unique_id=1509769375]
+process_callback = 0
 
 [node name="Path2D2" type="Path2D" parent="." unique_id=112486684]
 curve = SubResource("Curve2D_ee5af")
@@ -677,6 +678,7 @@ script = ExtResource("10_kxwd7")
 
 [node name="Camera2D" type="Camera2D" parent="Path2D2/PathFollow2D" unique_id=1129007913]
 enabled = false
+process_callback = 0
 
 [node name="Layer0" type="TileMapLayer" parent="." unique_id=997135608]
 use_parent_material = true

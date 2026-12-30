@@ -142,6 +142,7 @@ texture = ExtResource("12_n1pxa")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=367341499]
 position = Vector2(320, 240)
+process_callback = 0
 
 [node name="ParallaxBackground" type="ParallaxBackground" parent="." unique_id=1212846090]
 

@@ -656,6 +656,7 @@ autoplay = "default"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1227342025]
 position = Vector2(320, 240)
+process_callback = 0
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1180930040]
 libraries/ = SubResource("AnimationLibrary_ckp1o")

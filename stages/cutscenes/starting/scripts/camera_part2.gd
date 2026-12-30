@@ -2,6 +2,10 @@ extends Camera2D
 
 @export var speed = 0
 
+func _init() -> void:
+	process_callback = CAMERA2D_PROCESS_PHYSICS
+
+
 func _ready() -> void:
 	Thunder._current_camera = self
 

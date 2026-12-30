@@ -194,6 +194,7 @@ script = ExtResource("2_pto04")
 
 [node name="Camera" type="Camera2D" parent="." unique_id=1164682961]
 offset = Vector2(320, 240)
+process_callback = 0
 position_smoothing_speed = 20.0
 script = ExtResource("1_tc10h")
 

@@ -85,6 +85,7 @@ position = Vector2(58, 205)
 dots = ExtResource("6_m78mg")
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=983316871]
+process_callback = 0
 limit_left = 0
 limit_top = 0
 limit_right = 720

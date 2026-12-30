@@ -109,6 +109,7 @@ dots = ExtResource("9_yto47")
 metadata/_edit_group_ = true
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=902798818]
+process_callback = 0
 limit_left = 0
 limit_top = 0
 limit_right = 992
