@@ -1,3 +1,121 @@
+# Version 2.2.3
+
+Released on December 31st, 2026.
+
+### Additions:
+- Added an **Always classic world texts on maps** tweak. It lets you use the classic world titles and flashing "Jump button to start" prompt while keeping the rest of the graphics at Maximum quality.
+- Added Nintendo Switch Pro Controller button icons to the Controls screen and in-game hints. You can also select them manually under **Gamepad Hints**.
+- Added two command line arguments for display scaling.
+- - `-- --no-auto-hidpi` disables automatic scaling of the game window and custom mouse cursor.
+- - `-- --ui-scale=1.5` sets the scale of the console and dialog windows. Replace `1.5` with any value of 0.5 or higher.
+- Added new tools for speedrunners and TAS authors.
+- - The `-- --speedrun-stats` overlay now shows the current state of Thunder Engine's random number generator (RNG) and logs its seed.
+- - Launch the game with `-- --nothreading` to enable the RNG shortcuts below. This also turns off multithreading for scene loading and console text.
+- - - For Thunder Engine's RNG, `[` and `-` advance it by one step. `]` and `=` advance it by three.
+- - - For Godot's global RNG, `;` advances it by one step and `'` advances it by three.
+
+### Changes:
+- The game window and custom mouse cursor now follow the system's display scale on Windows and Linux, including when moving the window between monitors.
+- When adjusting Scale with the arrow keys, you can no longer make the game window taller than your screen.
+- The Controls screen now remembers your choice of keyboard or gamepad between sessions.
+- Gamepad button icons now fit better alongside the text in some hints.
+- The game now allows the screen to go to sleep while paused or out of focus.
+- Updated the classic overworld terrain graphics and the shading on question blocks, empty blocks and power-up reset blocks.
+- Updated the background hills in World 1-3, Expert 1-3 and several levels of BTE World 9 on Maximum quality.
+- Improved the outlines and animations of Thwomps.
+- Touched up the Toads and trees in the opening cutscene.
+- Improved the trail effects for Mario and Luigi while running, Boo Snakes in Expert 3-4 and several projectiles.
+- Slightly adjusted the trajectories of fireballs and iceballs shot by some Piranha Plants.
+- Nearby Bob-omb explosions can now be heard even if the Bob-omb is off-screen.
+- Starman music now takes priority over P-Switch music. If the P-Switch is still active when the star runs out, the P-Switch music resumes.
+- In Hardcore 2-3 and Expert 5-3, the `spikeroof` cheat now makes spikes rise from the floor each time the spike ceiling goes back up.
+- In Expert 8-2, the spikes added by `spikeroof` now come down from the ceiling instead of rising from the floor.
+- Renamed the `inflife` cheat to `inflives`. The old name still works.
+- The `starman` cheat now plays the same music as picking up a Super Star.
+- Mario Minix now lets you know if it is still waiting for the leaderboard server after 15 seconds.
+- Updated the credits.
+- The game now precompiles more shaders at startup to reduce stuttering when certain effects first appear.
+- The Linux version now includes a smaller music library with improved libTAS compatibility.
+
+### Fixes:
+- Fixed a softlock when getting a Game Over during the final boss fight in World U on Easy and Normal difficulties.
+- Fixed invisible question blocks sometimes stopping Mario's jump without activating when hit near the edge.
+- Fixed Master Challenge deleting suspended progress belonging to another save pipe.
+- Fixed invalid or incompatible suspended saves causing a softlock in the Save Game Room.
+- Fixed the Progress Continue screen appearing before the crossfade to the Save Game Room had finished.
+- Fixed Progress Continue restoring the wrong number of lives or deaths in Kevin Mode when the actual count was zero.
+- Fixed some older saves showing the wrong world number on a save pipe or preventing you from selecting a level.
+- Fixed being unable to enter regular save pipes and Master Challenge pipes after turning off Kevin Mode with the helper block in the Save Game Room.
+- Fixed Kevin appearing in front of pipes while warping and behind other objects in some levels.
+- Fixed the save deletion hint still showing 3 seconds instead of 0.6 with the Faster Save Deletion tweak enabled.
+- Fixed the "Press Up to select an item" hint not showing up in the Save Game Room when the **Require Pressing Up in Item Shop** tweak was enabled.
+- Fixed inactive page selection blocks briefly showing arrows when entering the Save Game Room.
+- Fixed the update notification being invisible.
+- Fixed the Tweaks menu becoming unresponsive when switching back to the game from the Reset Data or LiveSplit settings window.
+- Fixed pressing Enter or Escape in either window also selecting or closing a menu behind it.
+- Fixed being unable to close the LiveSplit settings window with Escape while a tooltip was visible.
+- Fixed clicking Gamepad Hints with the mouse cycling through two options at once.
+- Fixed confirming a menu option or closing a message block also making the player jump if both actions were bound to the same button.
+- Fixed unpausing on a map sometimes starting the level or speeding up the map animation.
+- Fixed the mouse cursor staying visible when starting a level.
+- Fixed the graphics looking blurry at 3x scale with filtering turned off.
+- Fixed the interface being mirrored on systems using a right-to-left language.
+- Fixed being unable to quit from the main menu if no music was playing.
+- Fixed the Skin Editor prompt not dimming the background.
+- Fixed being able to select "Exit" on the Mario Forever Flash title screen after choosing "Start Game".
+- Fixed skipping a part of the ending cutscene sometimes triggering the same transition twice.
+- Fixed Princess Peach briefly appearing in the wrong place after the Otherworld 8 boss fight.
+- Fixed the bonus box in Otherworld 4 giving only 1 coin instead of 10.
+- Fixed being able to die or restart the level after defeating Bowser in Expert 8-4.
+- Fixed anti-AFK Lakitus appearing while you couldn't control Mario in Expert Mode and sometimes spawning in larger groups than intended.
+- Fixed being able to open the item shop or use a stored item in Expert Mode while warping or when controls were disabled.
+- Fixed the pause menu sometimes staying disabled after closing the item shop.
+- Fixed Bullet Bills from the lower section of Expert 5-1 remaining in the level after leaving that section.
+- Fixed some big human clones in Human Lab 2 and Christmas Lab jumping out of the level.
+- Fixed a big human clone jumping to its death in Christmas Lab level 4.
+- Removed a stray hard block in Hardcore 1-1 and made minor corrections to the walls and floors in the revamped Hardcore 1-4.
+- Fixed a crash when exiting Mario Minix while submitting a score to the leaderboard.
+- Fixed Mario Minix overwriting unreadable score files. If only some entries are corrupted, the game now keeps the valid scores.
+- Fixed the wrong music playing when starting in a different section of a level or after a P-Switch or Super Star wore off.
+- Fixed level music sometimes cutting out on a quick restart in Expert 7-1, 8-1, 8-4 and Otherworld 4 and 5.
+- Fixed sound effects from one level sometimes carrying over into the next.
+- Fixed the echo in caves sometimes getting stronger or disappearing as you moved through them.
+- Fixed coins and bricks changing back too early and the warning sound playing too soon when multiple P-Switches were active.
+- Fixed a missing sound effect when a P-Switch comes out of a question block.
+- Fixed fireballs sometimes bouncing off the edge of an ice block without melting it.
+- Fixed iceballs freezing Bowser indefinitely instead of damaging him.
+- Fixed the player slipping off moving platforms when unpausing.
+- Fixed the game sometimes staying paused when leaving a level during a transformation with the Pause on Player Suit Change tweak enabled.
+- Fixed Small Mario having trouble jumping out of water and swimming under low ceilings.
+- Fixed Mario suddenly sinking when swimming from one body of water into another.
+- Fixed Mario sometimes surviving in lava after coming out of a pipe or when his Super Star wore off.
+- Fixed the player jittering near the center of a whirlpool.
+- Fixed Mario sometimes continuing to flash after his invincibility wore off following a hit.
+- Fixed the death animation appearing in the top left corner when dying on the first frame of a level.
+- Fixed the Green Lui power-up keeping the wrong color and movement pattern when switching between Mario and Luigi.
+- Fixed Buzzy Beetles and their shells surviving in lava.
+- Fixed Bullet Bill launchers sometimes staying inactive after the Stopwatch wore off.
+- Fixed some Spinies and projectiles never disappearing off-screen.
+- Fixed Fire Piranha Plants lighting up dark levels while hidden inside pipes.
+- Fixed Chilly Thwomp animations not playing properly.
+- Fixed Bowser's flames covering his mouth during his burst attack.
+- Fixed the checkpoint effect briefly moving across the screen when reactivated.
+- Fixed checkpoint voice lines playing after half a second even when a skin specified a different delay with `checkpoint_sound_delay_sec`.
+- Fixed circle transitions opening off-screen when respawning at a checkpoint.
+- Fixed the game sometimes loading the wrong level or menu when one crossfade interrupted another.
+- Fixed an interrupted Game Over transition sometimes sending the player back to the Save Game Room after using F3 or F4.
+- Fixed Enter not submitting console commands if Menu Accept was bound to another key.
+- Fixed the `inflives` cheat still taking away lives on death or restart.
+- Fixed turning off the `god` cheat interfering with Starman invincibility or letting the player survive in lava.
+- Fixed `spikeroof` leaving too little room to get past the spikes in World 6-2, Expert 3-2, Expert 6-2, BTE World 9-4, Human Lab 2-3 and Christmas Lab level 4.
+- Fixed two blocks in Human Lab level 4 not reappearing after turning off `spikeroof`.
+- Fixed turning off `hotfeet` making burning floors safe to stand on in Expert 8-4.
+- Fixed turning off `windyday` removing the wind from Expert 4-3.
+- Fixed the game staying paused if you turned off `itembox` with the item shop open.
+- Fixed the camera no longer following Mario after turning off `firewall` during autoscroll.
+- Fixed a rare crash when changing levels while a Chilly Thwomp was spawning icicles.
+- Fixed several other crashes and memory leaks involving Chain Chomps, Lakitus, Big Bertha, the bonus game, the `minethecraft` cheat and the ending credits.
+
 # Version 2.2.2
 
 Released on September 30th, 2026.
